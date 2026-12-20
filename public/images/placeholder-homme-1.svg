@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <rect width="600" height="720" fill="#1C1917"/>
+  <rect x="36" y="36" width="528" height="648" rx="24" stroke="#C2410C" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M190 190 L300 130 L410 190 L440 520 H160 Z" fill="#1E3A5F" stroke="#FDBA74" stroke-width="3"/>
+  <path d="M260 152 L300 260 L340 152" stroke="#FDBA74" stroke-width="3" fill="none"/>
+  <text x="300" y="610" text-anchor="middle" fill="#F5F5F4" font-family="sans-serif" font-size="24" font-weight="bold">GRAND BOUBOU BAZIN</text>
+  <text x="300" y="644" text-anchor="middle" fill="#FDBA74" font-family="sans-serif" font-size="16">COLLECTION HOMME · DAKAR DRESS</text>
+</svg>

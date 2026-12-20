@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <rect width="600" height="720" fill="#3B0764"/>
+  <rect x="36" y="36" width="528" height="648" rx="24" stroke="#FBCFE8" stroke-opacity="0.4" stroke-width="2"/>
+  <path d="M220 155 L300 190 L380 155 L395 310 H205 Z" fill="#881337" stroke="#FDE68A" stroke-width="2.5"/>
+  <path d="M205 320 H395 L425 535 H175 Z" fill="#9F1239" stroke="#FDE68A" stroke-width="2.5"/>
+  <text x="300" y="610" text-anchor="middle" fill="#FDF2F8" font-family="sans-serif" font-size="24" font-weight="bold">TAILLEUR BAZIN SOIRÉE</text>
+  <text x="300" y="644" text-anchor="middle" fill="#FBCFE8" font-family="sans-serif" font-size="16">COLLECTION FEMME · DAKAR DRESS</text>
+</svg>

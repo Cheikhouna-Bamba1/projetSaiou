@@ -1,0 +1,45 @@
+{
+  "brand": {
+    "name": "Dakar Dress",
+    "tagline": "Boutique mode Homme & Femme",
+    "currency": "FCFA"
+  },
+  "nav": {
+    "home": "Accueil",
+    "catalog": "Catalogue",
+    "men": "Homme",
+    "women": "Femme",
+    "favorites": "Favoris",
+    "cart": "Panier",
+    "tracking": "Suivi commande",
+    "admin": "Administration"
+  },
+  "home": {
+    "heroTitle": "Élégance Homme & Femme à Dakar",
+    "heroSubtitle": "Bazin royal, lin dakarois, soie et wax artisanal — commandez en ligne avec paiement mobile ou à la livraison.",
+    "shopMen": "Découvrir Homme",
+    "shopWomen": "Découvrir Femme",
+    "featuredTitle": "Nouveautés & Sélections",
+    "dealsTitle": "Bonnes affaires",
+    "categoriesTitle": "Nos catégories"
+  },
+  "cart": {
+    "title": "Votre panier",
+    "empty": "Votre panier est vide.",
+    "subtotal": "Sous-total",
+    "discount": "Réduction",
+    "delivery": "Livraison",
+    "total": "Total",
+    "checkout": "Passer la commande"
+  },
+  "order": {
+    "quoteErrorStock": "Stock insuffisant pour la variante demandée",
+    "quoteErrorProduct": "Produit ou variante introuvable",
+    "quoteErrorZone": "Zone de livraison introuvable",
+    "quoteErrorPromo": "Code promo invalide ou expiré"
+  },
+  "admin": {
+    "title": "Back-office Dakar Dress",
+    "standaloneBadge": "Mode autonome (adaptateurs locaux actifs)"
+  }
+}
