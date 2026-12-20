@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { Category, Product, Universe } from "@/lib/domain/types";
+import { t } from "@/lib/i18n";
 import { ProductCard } from "@/components/store/ProductCard";
 import { useStorefront } from "@/components/store/StoreProvider";
 
@@ -85,7 +86,7 @@ export function CatalogClient({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-stone-900">Catalogue Dakar Dress</h1>
+          <h1 className="text-2xl font-bold text-stone-900">{t("catalog.title")}</h1>
           <p className="text-sm text-stone-600">{filtered.length} article(s) affiché(s)</p>
         </div>
 
@@ -104,7 +105,7 @@ export function CatalogClient({
                   : "border border-stone-300 bg-white text-stone-700 hover:border-stone-500"
               }`}
             >
-              {u === "all" ? "Tous" : u === "homme" ? "Homme" : "Femme"}
+              {u === "all" ? t("catalog.all") : u === "homme" ? t("nav.men") : t("nav.women")}
             </button>
           ))}
         </div>
@@ -115,7 +116,7 @@ export function CatalogClient({
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Rechercher un modèle..."
+          placeholder={t("catalog.searchPlaceholder")}
           className="rounded-lg border border-stone-300 px-3 py-2 text-sm lg:col-span-2"
         />
 
@@ -124,7 +125,7 @@ export function CatalogClient({
           onChange={(e) => setCategorySlug(e.target.value)}
           className="rounded-lg border border-stone-300 px-3 py-2 text-sm"
         >
-          <option value="">Toutes catégories</option>
+          <option value="">{t("catalog.allCategories")}</option>
           {filteredCategories.map((c) => (
             <option key={c.id} value={c.slug}>
               {c.name}
@@ -137,7 +138,7 @@ export function CatalogClient({
           onChange={(e) => setColor(e.target.value)}
           className="rounded-lg border border-stone-300 px-3 py-2 text-sm"
         >
-          <option value="">Toutes couleurs</option>
+          <option value="">{t("catalog.allColors")}</option>
           {availableColors.map((c) => (
             <option key={c} value={c}>
               {c}
@@ -150,7 +151,7 @@ export function CatalogClient({
           onChange={(e) => setSize(e.target.value)}
           className="rounded-lg border border-stone-300 px-3 py-2 text-sm"
         >
-          <option value="">Toutes tailles</option>
+          <option value="">{t("catalog.allSizes")}</option>
           {availableSizes.map((s) => (
             <option key={s} value={s}>
               Taille {s}
@@ -163,14 +164,14 @@ export function CatalogClient({
           onChange={(e) => setSort(e.target.value as "nouveautes" | "prix_asc" | "prix_desc")}
           className="rounded-lg border border-stone-300 px-3 py-2 text-sm"
         >
-          <option value="nouveautes">Trier : Nouveautés</option>
-          <option value="prix_asc">Prix croissant</option>
-          <option value="prix_desc">Prix décroissant</option>
+          <option value="nouveautes">{t("catalog.sortNewest")}</option>
+          <option value="prix_asc">{t("catalog.sortPriceAsc")}</option>
+          <option value="prix_desc">{t("catalog.sortPriceDesc")}</option>
         </select>
 
         <div className="flex flex-wrap items-center gap-4 sm:col-span-2 lg:col-span-6">
           <label className="flex items-center gap-2 text-xs text-stone-700">
-            <span>Prix max (FCFA)</span>
+            <span>{t("catalog.maxPrice")}</span>
             <input
               type="number"
               min={0}
@@ -187,7 +188,7 @@ export function CatalogClient({
               checked={promoOnly}
               onChange={(e) => setPromoOnly(e.target.checked)}
             />
-            Promotions uniquement
+            {t("catalog.promoOnly")}
           </label>
           <label className="flex items-center gap-1.5 text-xs font-medium text-stone-700">
             <input
@@ -195,14 +196,14 @@ export function CatalogClient({
               checked={favoritesOnly}
               onChange={(e) => setFavoritesOnly(e.target.checked)}
             />
-            Mes favoris uniquement
+            {t("catalog.favoritesOnly")}
           </label>
         </div>
       </div>
 
       {filtered.length === 0 ? (
         <div className="rounded-xl border border-dashed border-stone-300 bg-white p-8 text-center text-sm text-stone-500">
-          Aucun produit ne correspond à vos critères.
+          {t("catalog.empty")}
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

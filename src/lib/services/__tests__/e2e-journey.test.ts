@@ -10,7 +10,7 @@ import { GET as getTrack, POST as postReturn } from "@/app/api/orders/track/rout
 import { GET as getReceipt } from "@/app/api/orders/receipt/route";
 import { PATCH as patchAdminOrder } from "@/app/api/admin/orders/route";
 import { GET as getDeliverySlip } from "@/app/api/admin/orders/delivery-slip/route";
-import { PATCH as patchAdminProduct } from "@/app/api/admin/products/route";
+import { PATCH as patchAdminProduct, POST as postAdminProduct } from "@/app/api/admin/products/route";
 import { POST as postAdminRefs } from "@/app/api/admin/refs/route";
 import { POST as postMcp } from "@/app/api/mcp/route";
 import { resetOrderRateLimit } from "@/lib/services/order-service";
@@ -213,5 +213,60 @@ describe("End-to-End Customer & Admin Journey (#374)", () => {
     expect(
       getStore().sizeGuides.find((g) => g.universe === "homme")?.rows.some((r) => r.size === "XXL"),
     ).toBe(true);
+  });
+
+  it("edits an existing product with multiple variants and enforces MCP_API_TOKEN when set (#369, #394)", async () => {
+    const editRes = await postAdminProduct(
+      jsonReq("http://localhost:3000/api/admin/products", "POST", {
+        id: "prod-1",
+        name: "Grand Boubou Bazin Royal Brodé (Édition Or)",
+        description: "Version mise à jour",
+        universe: "homme",
+        categorySlug: "boubous-homme",
+        priceFcfa: 49000,
+        published: true,
+        isNew: true,
+        variants: [
+          { id: "var-1-bleu-m", color: "Bleu Nuit", size: "M", stock: 8, sku: "DD-H-001-BM" },
+          { color: "Or", size: "XXL", stock: 3, sku: "DD-H-001-OXXL" },
+        ],
+      }),
+    );
+    const editJson = (await editRes.json()) as {
+      ok: boolean;
+      product: { name: string; priceFcfa: number; variants: Array<{ sku: string }> };
+    };
+    expect(editJson.ok).toBe(true);
+    expect(editJson.product.name).toContain("Édition Or");
+    expect(editJson.product.priceFcfa).toBe(49000);
+    expect(editJson.product.variants).toHaveLength(2);
+
+    const prevToken = process.env.MCP_API_TOKEN;
+    process.env.MCP_API_TOKEN = "secret-mcp-token";
+    try {
+      const denied = await postMcp(
+        jsonReq("http://localhost:3000/api/mcp", "POST", {
+          jsonrpc: "2.0",
+          id: 1,
+          method: "tools/list",
+        }),
+      );
+      expect(denied.status).toBe(401);
+
+      const allowed = await postMcp(
+        new NextRequest("http://localhost:3000/api/mcp", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer secret-mcp-token",
+          },
+          body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list" }),
+        }),
+      );
+      expect(allowed.status).toBe(200);
+    } finally {
+      if (prevToken === undefined) delete process.env.MCP_API_TOKEN;
+      else process.env.MCP_API_TOKEN = prevToken;
+    }
   });
 });

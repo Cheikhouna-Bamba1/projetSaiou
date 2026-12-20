@@ -85,7 +85,8 @@ export function AdminDashboardClient({ initial }: { initial: AdminOverviewPayloa
   const [statusFilter, setStatusFilter] = useState<string>("");
   const [notice, setNotice] = useState<string | null>(null);
 
-  // New product form (#369)
+  // Product create/edit form (#369)
+  const [editingProductId, setEditingProductId] = useState<string | null>(null);
   const [prodName, setProdName] = useState("");
   const [prodUniverse, setProdUniverse] = useState<Universe>("homme");
   const [prodCategory, setProdCategory] = useState(initial.categories[0]?.slug ?? "boubous-homme");
@@ -93,10 +94,10 @@ export function AdminDashboardClient({ initial }: { initial: AdminOverviewPayloa
   const [prodDesc, setProdDesc] = useState("");
   const [prodComparePrice, setProdComparePrice] = useState("");
   const [prodImageUrl, setProdImageUrl] = useState("");
-  const [varColor, setVarColor] = useState("Bleu Nuit");
-  const [varSize, setVarSize] = useState("M");
-  const [varStock, setVarStock] = useState("5");
-  const [varSku, setVarSku] = useState("");
+  const [prodPublished, setProdPublished] = useState(true);
+  const [prodVariants, setProdVariants] = useState<
+    Array<{ id?: string; color: string; size: string; stock: string; sku: string }>
+  >([{ color: "Bleu Nuit", size: "M", stock: "5", sku: "" }]);
   const [csvImportText, setCsvImportText] = useState("");
 
   // Promo / Zone / Category forms (#370, #372)
@@ -183,50 +184,85 @@ export function AdminDashboardClient({ initial }: { initial: AdminOverviewPayloa
     return true;
   };
 
-  const handleMockUpload = async () => {
+  const resetProductForm = () => {
+    setEditingProductId(null);
+    setProdName("");
+    setProdUniverse("homme");
+    setProdCategory(data.categories[0]?.slug ?? "boubous-homme");
+    setProdPrice("35000");
+    setProdDesc("");
+    setProdComparePrice("");
+    setProdImageUrl("");
+    setProdPublished(true);
+    setProdVariants([{ color: "Bleu Nuit", size: "M", stock: "5", sku: "" }]);
+  };
+
+  const startEditingProduct = (product: Product) => {
+    setEditingProductId(product.id);
+    setProdName(product.name);
+    setProdUniverse(product.universe);
+    setProdCategory(product.categorySlug);
+    setProdPrice(String(product.priceFcfa));
+    setProdDesc(product.description);
+    setProdComparePrice(product.compareAtPriceFcfa ? String(product.compareAtPriceFcfa) : "");
+    setProdImageUrl(product.imageUrl);
+    setProdPublished(product.published);
+    setProdVariants(
+      product.variants.map((v) => ({
+        id: v.id,
+        color: v.color,
+        size: v.size,
+        stock: String(v.stock),
+        sku: v.sku,
+      })),
+    );
+    setNotice(`Édition du produit : ${product.name}`);
+  };
+
+  const handleMockUpload = async (fileName?: string) => {
     const res = await fetch("/api/admin/media/mock-upload", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ universe: prodUniverse }),
+      body: JSON.stringify({ universe: prodUniverse, fileName }),
     });
     const json = (await res.json()) as { ok: boolean; imageUrl?: string };
     if (json.ok && json.imageUrl) {
       setProdImageUrl(json.imageUrl);
-      setNotice(`Upload signé simulé prêt : ${json.imageUrl}`);
+      setNotice(
+        `Upload signé simulé prêt${fileName ? ` (${fileName})` : ""} : ${json.imageUrl}`,
+      );
     }
   };
 
-  const handleCreateProduct = async (e: React.FormEvent) => {
+  const handleSaveProduct = async (e: React.FormEvent) => {
     e.preventDefault();
+    const isEdit = Boolean(editingProductId);
     const ok = await sendJson(
       "/api/admin/products",
       "POST",
       {
+        id: editingProductId ?? undefined,
         name: prodName,
         description: prodDesc,
         universe: prodUniverse,
         categorySlug: prodCategory,
         priceFcfa: Number(prodPrice),
         compareAtPriceFcfa: prodComparePrice ? Number(prodComparePrice) : undefined,
-        published: true,
+        published: prodPublished,
         isNew: true,
         imageUrl: prodImageUrl || undefined,
-        variants: [
-          {
-            color: varColor,
-            size: varSize,
-            stock: Number(varStock) || 0,
-            sku: varSku || `DD-${Date.now().toString().slice(-5)}`,
-          },
-        ],
+        variants: prodVariants.map((v, idx) => ({
+          id: v.id,
+          color: v.color,
+          size: v.size,
+          stock: Number(v.stock) || 0,
+          sku: v.sku.trim() || `DD-${Date.now().toString().slice(-5)}-${idx + 1}`,
+        })),
       },
-      "Produit créé et publié.",
+      isEdit ? "Produit mis à jour." : "Produit créé et publié.",
     );
     if (ok) {
-      setProdName("");
-      setProdDesc("");
-      setProdComparePrice("");
-      setVarSku("");
+      resetProductForm();
     }
   };
 
@@ -593,10 +629,23 @@ export function AdminDashboardClient({ initial }: { initial: AdminOverviewPayloa
           </div>
 
           <form
-            onSubmit={handleCreateProduct}
+            onSubmit={handleSaveProduct}
             className="space-y-4 rounded-xl border border-stone-200 bg-white p-4"
           >
-            <h3 className="text-sm font-bold text-stone-900">Ajouter un produit (formulaire simplifié)</h3>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm font-bold text-stone-900">
+                {editingProductId ? "Modifier le produit" : "Ajouter un produit (formulaire simplifié)"}
+              </h3>
+              {editingProductId ? (
+                <button
+                  type="button"
+                  onClick={resetProductForm}
+                  className="text-xs font-medium text-stone-600 underline"
+                >
+                  Annuler l&apos;édition
+                </button>
+              ) : null}
+            </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <input
                 required
@@ -635,35 +684,102 @@ export function AdminDashboardClient({ initial }: { initial: AdminOverviewPayloa
               />
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-4">
-              <input
-                required
-                value={varColor}
-                onChange={(e) => setVarColor(e.target.value)}
-                placeholder="Couleur *"
-                className="rounded-lg border border-stone-300 px-3 py-2 text-sm"
-              />
-              <input
-                required
-                value={varSize}
-                onChange={(e) => setVarSize(e.target.value)}
-                placeholder="Taille (S/M/L/XL) *"
-                className="rounded-lg border border-stone-300 px-3 py-2 text-sm"
-              />
-              <input
-                required
-                type="number"
-                min={0}
-                value={varStock}
-                onChange={(e) => setVarStock(e.target.value)}
-                placeholder="Stock initial *"
-                className="rounded-lg border border-stone-300 px-3 py-2 text-sm"
-              />
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold text-stone-700">
+                  Variantes couleur × taille ({prodVariants.length})
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setProdVariants((prev) => [
+                      ...prev,
+                      { color: "Noir", size: "L", stock: "3", sku: "" },
+                    ])
+                  }
+                  className="rounded border border-stone-300 px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-100"
+                >
+                  + Ajouter une variante
+                </button>
+              </div>
+              {prodVariants.map((variant, idx) => (
+                <div key={idx} className="grid gap-2 sm:grid-cols-5">
+                  <input
+                    required
+                    value={variant.color}
+                    onChange={(e) =>
+                      setProdVariants((prev) =>
+                        prev.map((item, i) => (i === idx ? { ...item, color: e.target.value } : item)),
+                      )
+                    }
+                    placeholder="Couleur *"
+                    className="rounded-lg border border-stone-300 px-3 py-1.5 text-sm"
+                  />
+                  <input
+                    required
+                    value={variant.size}
+                    onChange={(e) =>
+                      setProdVariants((prev) =>
+                        prev.map((item, i) => (i === idx ? { ...item, size: e.target.value } : item)),
+                      )
+                    }
+                    placeholder="Taille *"
+                    className="rounded-lg border border-stone-300 px-3 py-1.5 text-sm"
+                  />
+                  <input
+                    required
+                    type="number"
+                    min={0}
+                    value={variant.stock}
+                    onChange={(e) =>
+                      setProdVariants((prev) =>
+                        prev.map((item, i) => (i === idx ? { ...item, stock: e.target.value } : item)),
+                      )
+                    }
+                    placeholder="Stock *"
+                    className="rounded-lg border border-stone-300 px-3 py-1.5 text-sm"
+                  />
+                  <input
+                    value={variant.sku}
+                    onChange={(e) =>
+                      setProdVariants((prev) =>
+                        prev.map((item, i) => (i === idx ? { ...item, sku: e.target.value } : item)),
+                      )
+                    }
+                    placeholder="SKU (auto si vide)"
+                    className="rounded-lg border border-stone-300 px-3 py-1.5 text-sm"
+                  />
+                  {prodVariants.length > 1 ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setProdVariants((prev) => prev.filter((_, i) => i !== idx))
+                      }
+                      className="rounded-lg border border-red-200 px-2 py-1.5 text-xs font-medium text-red-700 hover:bg-red-50"
+                    >
+                      Retirer
+                    </button>
+                  ) : (
+                    <div />
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <label className="flex items-center gap-2 text-xs font-medium text-stone-700">
+                <input
+                  type="checkbox"
+                  checked={prodPublished}
+                  onChange={(e) => setProdPublished(e.target.checked)}
+                />
+                Publier immédiatement sur la boutique
+              </label>
               <button
                 type="submit"
-                className="rounded-lg bg-orange-700 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-600"
+                className="rounded-lg bg-orange-700 px-5 py-2 text-sm font-semibold text-white hover:bg-orange-600"
               >
-                Publier le produit
+                {editingProductId ? "Enregistrer les modifications" : "Publier le produit"}
               </button>
             </div>
 
@@ -672,7 +788,7 @@ export function AdminDashboardClient({ initial }: { initial: AdminOverviewPayloa
                 Options avancées &amp; Import CSV (#369, #390)
               </summary>
               <div className="mt-3 space-y-3">
-                <div className="grid gap-3 sm:grid-cols-3">
+                <div className="grid gap-3 sm:grid-cols-2">
                   <input
                     value={prodDesc}
                     onChange={(e) => setProdDesc(e.target.value)}
@@ -686,22 +802,25 @@ export function AdminDashboardClient({ initial }: { initial: AdminOverviewPayloa
                     placeholder="Ancien prix barré (FCFA)"
                     className="rounded-lg border border-stone-300 bg-white px-3 py-2"
                   />
-                  <input
-                    value={varSku}
-                    onChange={(e) => setVarSku(e.target.value)}
-                    placeholder="SKU personnalisé"
-                    className="rounded-lg border border-stone-300 bg-white px-3 py-2"
-                  />
-                  <div className="flex gap-2 sm:col-span-3">
+                  <div className="flex flex-wrap items-center gap-2 sm:col-span-2">
                     <input
                       value={prodImageUrl}
                       onChange={(e) => setProdImageUrl(e.target.value)}
                       placeholder="URL image produit"
                       className="flex-1 rounded-lg border border-stone-300 bg-white px-3 py-2"
                     />
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) handleMockUpload(file.name);
+                      }}
+                      className="text-[11px]"
+                    />
                     <button
                       type="button"
-                      onClick={handleMockUpload}
+                      onClick={() => handleMockUpload()}
                       className="rounded-lg border border-stone-300 bg-white px-3 py-2 font-semibold text-stone-800"
                     >
                       Upload signé Cloudinary (mock)
@@ -755,6 +874,13 @@ export function AdminDashboardClient({ initial }: { initial: AdminOverviewPayloa
                     <span className="text-sm font-bold text-stone-900">
                       {p.priceFcfa.toLocaleString("fr-FR")} FCFA
                     </span>
+                    <button
+                      type="button"
+                      onClick={() => startEditingProduct(p)}
+                      className="rounded-lg border border-stone-300 px-2.5 py-1 text-xs font-semibold text-stone-800 hover:bg-stone-100"
+                    >
+                      Modifier
+                    </button>
                     <button
                       type="button"
                       onClick={() =>

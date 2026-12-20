@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { Product, SizeGuide } from "@/lib/domain/types";
+import { t } from "@/lib/i18n";
 import { useStorefront } from "@/components/store/StoreProvider";
 import { ProductCard } from "@/components/store/ProductCard";
 
@@ -121,7 +122,7 @@ export function ProductDetailClient({
                 onClick={() => toggleFavorite(product.id)}
                 className="rounded-lg border border-stone-200 px-3 py-1 text-xs font-medium text-stone-700 hover:border-orange-700"
               >
-                {fav ? "♥ Dans vos favoris" : "♡ Ajouter aux favoris"}
+                {fav ? t("product.inFavorites") : t("product.addFavorite")}
               </button>
             </div>
             <h1 className="mt-1 text-2xl font-bold text-stone-900">{product.name}</h1>
@@ -141,7 +142,7 @@ export function ProductDetailClient({
 
           <div className="space-y-2">
             <p className="text-xs font-semibold uppercase text-stone-600">
-              Couleur : <span className="text-stone-900">{selectedColor}</span>
+              {t("product.color")} : <span className="text-stone-900">{selectedColor}</span>
             </p>
             <div className="flex flex-wrap gap-2">
               {colors.map((color) => (
@@ -162,7 +163,7 @@ export function ProductDetailClient({
           </div>
 
           <div className="space-y-2">
-            <p className="text-xs font-semibold uppercase text-stone-600">Taille</p>
+            <p className="text-xs font-semibold uppercase text-stone-600">{t("product.size")}</p>
             <div className="flex flex-wrap gap-2">
               {variantsForColor.map((variant) => {
                 const disabled = variant.stock <= 0;
@@ -190,7 +191,7 @@ export function ProductDetailClient({
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <label className="flex items-center gap-2 text-sm text-stone-700">
-              <span>Qté</span>
+              <span>{t("product.quantity")}</span>
               <input
                 type="number"
                 min={1}
@@ -208,15 +209,15 @@ export function ProductDetailClient({
               className="flex-1 rounded-lg bg-orange-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-600 disabled:cursor-not-allowed disabled:bg-stone-300"
             >
               {activeVariant && activeVariant.stock > 0
-                ? "Ajouter au panier"
-                : "Variante épuisée"}
+                ? t("product.addToCart")
+                : t("product.soldOut")}
             </button>
 
             <Link
               href="/panier"
               className="rounded-lg border border-stone-300 px-4 py-2.5 text-sm font-semibold text-stone-800 hover:border-stone-500"
             >
-              Voir le panier
+              {t("product.viewCart")}
             </Link>
           </div>
 
@@ -258,7 +259,7 @@ export function ProductDetailClient({
 
       {similarProducts.length > 0 ? (
         <section className="space-y-4">
-          <h2 className="text-xl font-bold text-stone-900">Modèles similaires</h2>
+          <h2 className="text-xl font-bold text-stone-900">{t("product.similarTitle")}</h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {similarProducts.map((p) => (
               <ProductCard key={p.id} product={p} />

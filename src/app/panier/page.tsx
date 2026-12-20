@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { t } from "@/lib/i18n";
 import { useStorefront } from "@/components/store/StoreProvider";
 import type { OrderQuote } from "@/lib/domain/types";
 
@@ -58,20 +59,20 @@ export default function CartPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-stone-900">Votre panier mixte</h1>
+        <h1 className="text-2xl font-bold text-stone-900">{t("cart.title")}</h1>
         <Link href="/catalogue" className="text-sm font-medium text-orange-800 hover:underline">
-          Continuer vos achats →
+          {t("cart.continueShopping")}
         </Link>
       </div>
 
       {cart.length === 0 ? (
         <div className="rounded-xl border border-dashed border-stone-300 bg-white p-8 text-center">
-          <p className="text-sm text-stone-600">Votre panier est vide pour le moment.</p>
+          <p className="text-sm text-stone-600">{t("cart.empty")}</p>
           <Link
             href="/catalogue"
             className="mt-4 inline-block rounded-lg bg-orange-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-600"
           >
-            Découvrir les collections
+            {t("cart.discoverCollections")}
           </Link>
         </div>
       ) : (
@@ -141,7 +142,7 @@ export default function CartPage() {
           </div>
 
           <aside className="h-fit space-y-4 rounded-xl border border-stone-200 bg-white p-5">
-            <h2 className="text-lg font-bold text-stone-900">Résumé (calcul serveur)</h2>
+            <h2 className="text-lg font-bold text-stone-900">{t("cart.serverSummary")}</h2>
 
             {quoteError ? (
               <p className="rounded-lg bg-red-50 p-3 text-xs font-medium text-red-700">
@@ -151,11 +152,11 @@ export default function CartPage() {
 
             <div className="space-y-2 text-sm">
               <div className="flex justify-between text-stone-600">
-                <span>Sous-total vérifié</span>
+                <span>{t("cart.verifiedSubtotal")}</span>
                 <span className="font-semibold text-stone-900">
                   {loading
                     ? "..."
-                    : `${(quote?.subtotalFcfa ?? 0).toLocaleString("fr-FR")} FCFA`}
+                    : `${(quote?.subtotalFcfa ?? 0).toLocaleString("fr-FR")} ${t("brand.currency")}`}
                 </span>
               </div>
               <p className="text-xs text-stone-500">
@@ -171,7 +172,7 @@ export default function CartPage() {
                   : "bg-orange-700 hover:bg-orange-600"
               }`}
             >
-              Passer la commande
+              {t("cart.checkout")}
             </Link>
           </aside>
         </div>

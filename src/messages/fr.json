@@ -11,8 +11,8 @@
     "women": "Femme",
     "favorites": "Favoris",
     "cart": "Panier",
-    "tracking": "Suivi commande",
-    "admin": "Administration"
+    "tracking": "Suivi",
+    "admin": "Admin"
   },
   "home": {
     "heroTitle": "Élégance Homme & Femme à Dakar",
@@ -23,14 +23,88 @@
     "dealsTitle": "Bonnes affaires",
     "categoriesTitle": "Nos catégories"
   },
+  "catalog": {
+    "title": "Catalogue Dakar Dress",
+    "all": "Tous",
+    "searchPlaceholder": "Rechercher un modèle...",
+    "allCategories": "Toutes catégories",
+    "allColors": "Toutes couleurs",
+    "allSizes": "Toutes tailles",
+    "sortNewest": "Trier : Nouveautés",
+    "sortPriceAsc": "Prix croissant",
+    "sortPriceDesc": "Prix décroissant",
+    "maxPrice": "Prix max (FCFA)",
+    "promoOnly": "Promotions uniquement",
+    "favoritesOnly": "Mes favoris uniquement",
+    "empty": "Aucun produit ne correspond à vos critères."
+  },
+  "product": {
+    "backToCatalog": "← Retour au catalogue",
+    "color": "Couleur",
+    "size": "Taille",
+    "quantity": "Qté",
+    "addToCart": "Ajouter au panier",
+    "soldOut": "Variante épuisée",
+    "viewCart": "Voir le panier",
+    "similarTitle": "Modèles similaires",
+    "addFavorite": "♡ Ajouter aux favoris",
+    "inFavorites": "♥ Dans vos favoris"
+  },
   "cart": {
-    "title": "Votre panier",
-    "empty": "Votre panier est vide.",
+    "title": "Votre panier mixte",
+    "continueShopping": "Continuer vos achats →",
+    "empty": "Votre panier est vide pour le moment.",
+    "discoverCollections": "Découvrir les collections",
+    "serverSummary": "Résumé (calcul serveur)",
+    "verifiedSubtotal": "Sous-total vérifié",
     "subtotal": "Sous-total",
     "discount": "Réduction",
     "delivery": "Livraison",
     "total": "Total",
     "checkout": "Passer la commande"
+  },
+  "checkout": {
+    "title": "Finaliser la commande (sans compte)",
+    "fullName": "Nom complet *",
+    "phone": "Téléphone (WhatsApp) *",
+    "zone": "Zone de livraison *",
+    "address": "Adresse précise *",
+    "promoCode": "Code promo",
+    "apply": "Appliquer",
+    "paymentMethod": "Mode de paiement *",
+    "paydunyaTitle": "PayDunya (Wave / Orange Money)",
+    "paydunyaDesc": "Paiement en ligne sécurisé (sandbox).",
+    "codTitle": "Paiement à la livraison",
+    "codDesc": "Espèces ou mobile money à la réception.",
+    "confirmPaydunya": "Continuer vers PayDunya",
+    "confirmCod": "Confirmer la commande",
+    "submitting": "Validation en cours...",
+    "whatsappConfirm": "Confirmer sur WhatsApp",
+    "trackOrder": "Suivre ma commande",
+    "receiptPdf": "Reçu PDF"
+  },
+  "tracking": {
+    "title": "Suivi de commande sans compte",
+    "searchButton": "Suivre ma commande",
+    "searching": "Recherche...",
+    "statusHistory": "Historique des statuts",
+    "whatsappHelp": "Contacter l'équipe sur WhatsApp",
+    "downloadReceipt": "Télécharger le reçu PDF (#385)",
+    "returnTitle": "Demander un retour ou un échange de taille (#392)",
+    "returnSubmit": "Envoyer la demande"
+  },
+  "contact": {
+    "title": "Contactez Dakar Dress",
+    "subtitle": "Une question sur une taille, une commande ou une livraison ? Écrivez-nous ci-dessous.",
+    "send": "Envoyer le message",
+    "sending": "Envoi...",
+    "sentFeedback": "Message envoyé ! Notre équipe vous répondra rapidement."
+  },
+  "cookies": {
+    "bannerText": "Dakar Dress utilise le stockage local pour conserver votre panier et vos favoris. Les pixels de mesure d'audience ne sont chargés qu'avec votre accord.",
+    "policyLink": "Politique de cookies",
+    "decline": "Refuser",
+    "accept": "Accepter"
   },
   "order": {
     "quoteErrorStock": "Stock insuffisant pour la variante demandée",

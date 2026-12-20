@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { t } from "@/lib/i18n";
 
 export default function ContactPage() {
   const [name, setName] = useState("");
@@ -25,7 +26,7 @@ export default function ContactPage() {
       if (!json.ok) {
         setFeedback(json.error ?? "Impossible d'envoyer le message");
       } else {
-        setFeedback("Message envoyé ! Notre équipe vous répondra rapidement.");
+        setFeedback(t("contact.sentFeedback"));
         setName("");
         setPhone("");
         setEmail("");
@@ -40,10 +41,8 @@ export default function ContactPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-6 rounded-2xl border border-stone-200 bg-white p-6 sm:p-8">
       <div>
-        <h1 className="text-2xl font-bold text-stone-900">Contactez Dakar Dress (#388)</h1>
-        <p className="mt-1 text-sm text-stone-600">
-          Une question sur une taille, une commande ou une livraison ? Écrivez-nous ci-dessous.
-        </p>
+        <h1 className="text-2xl font-bold text-stone-900">{t("contact.title")}</h1>
+        <p className="mt-1 text-sm text-stone-600">{t("contact.subtitle")}</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -98,7 +97,7 @@ export default function ContactPage() {
           disabled={sending}
           className="rounded-lg bg-orange-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-600 disabled:bg-stone-300"
         >
-          {sending ? "Envoi..." : "Envoyer le message"}
+          {sending ? t("contact.sending") : t("contact.send")}
         </button>
       </form>
     </div>

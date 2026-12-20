@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { t } from "@/lib/i18n";
 import type { Order, ReturnRequest } from "@/lib/domain/types";
 
 const STATUS_LABELS: Record<Order["status"], string> = {
@@ -119,7 +120,7 @@ export function TrackingClient({
           disabled={searching}
           className="rounded-lg bg-stone-900 px-4 py-2 text-sm font-semibold text-white hover:bg-stone-700"
         >
-          {searching ? "Recherche..." : "Suivre ma commande"}
+          {searching ? t("tracking.searching") : t("tracking.searchButton")}
         </button>
       </form>
 
@@ -184,7 +185,7 @@ export function TrackingClient({
                 rel="noreferrer"
                 className="inline-block rounded-lg bg-emerald-700 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-600"
               >
-                Contacter l&apos;équipe sur WhatsApp
+                {t("tracking.whatsappHelp")}
               </a>
             ) : null}
             <a
@@ -193,13 +194,13 @@ export function TrackingClient({
               rel="noreferrer"
               className="inline-block rounded-lg border border-stone-300 px-4 py-2 text-xs font-semibold text-stone-800 hover:border-stone-500"
             >
-              Télécharger le reçu PDF (#385)
+              {t("tracking.downloadReceipt")}
             </a>
           </div>
 
           <details className="rounded-xl border border-stone-200 bg-stone-50 p-4">
             <summary className="cursor-pointer text-sm font-semibold text-stone-900">
-              Demander un retour ou un échange de taille (#392)
+              {t("tracking.returnTitle")}
             </summary>
             <form onSubmit={handleReturnSubmit} className="mt-3 space-y-3 text-sm">
               <div className="grid gap-3 sm:grid-cols-3">
