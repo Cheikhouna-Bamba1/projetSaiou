@@ -37,3 +37,11 @@ survivre aux tâches suivantes. Ne jamais réécrire une entrée : en ajouter un
 - **À trancher** : l'orange `#e87316` avec du texte blanc a un contraste ~3:1,
   sous le minimum 4,5:1 (STD-4). Proposition : garder `#e87316` pour les fonds
   décoratifs et badges larges, et une variante plus foncée pour boutons et textes.
+
+## D-5 — Vitest lancé depuis le chemin canonique (2026-12-21)
+
+- **Problème** : sous Windows, un dossier courant en `c:\` (minuscule, terminal d'IDE,
+  hook Stop) fait charger Vitest deux fois : « Cannot read properties of undefined
+  (reading 'config') ».
+- **Décision** : `npm test` passe par `scripts/vitest.mjs`, qui lance Vitest depuis
+  `realpathSync.native` (casse canonique). Fixer `root` dans la config ne suffit pas.
