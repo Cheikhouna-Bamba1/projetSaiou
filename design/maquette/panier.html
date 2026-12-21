@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="apple-touch-icon" href="assets/images/favicon.svg">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#e87316">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Dakar Dress">
+    <meta name="msapplication-TileImage" content="assets/images/favicon.svg">
+    <meta name="msapplication-TileColor" content="#FFFFFF">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Dakar Dress">
+    <meta name="keywords" content="Dakar Dress">
+    <meta name="author" content="Dakar Dress">
+    <title>Dakar Dress</title>
+
+    <link id="rtl-link" rel="stylesheet" type="text/css" href="assets/css/vendors/bootstrap.css">
+    <link rel="stylesheet" href="assets/css/vendors/ion.rangeSlider.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/vendors/font-awesome.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/vendors/feather-icon.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/vendors/animate.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/vendors/slick/slick.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/vendors/slick/slick-theme.css">
+    <link id="color-link" rel="stylesheet" type="text/css" href="assets/css/demo4.css">
+    <style>
+        .h-logo {
+            max-width: 185px !important;
+        }
+
+        .f-logo {
+            max-width: 220px !important;
+        }
+
+        @media only screen and (max-width: 600px) {
+            .h-logo {
+                max-width: 110px !important;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" href="assets/css/dakar.css">
+</head>
+
+<body class="theme-color4 light ltr">
+    <style>
+        header .profile-dropdown ul li {
+            display: block;
+            padding: 5px 20px;
+            border-bottom: 1px solid #ddd;
+            line-height: 35px;
+        }
+
+        header .profile-dropdown ul li:last-child {
+            border-color: #fff;
+        }
+
+        header .profile-dropdown ul {
+            padding: 10px 0;
+            min-width: 250px;
+        }
+
+        .name-usr {
+            background: #e87316;
+            padding: 8px 12px;
+            color: #fff;
+            font-weight: bold;
+            text-transform: uppercase;
+            line-height: 24px;
+        }
+
+        .name-usr span {
+            margin-right: 10px;
+        }
+
+        @media (max-width:600px) {
+            .h-logo {
+                max-width: 150px !important;
+            }
+
+            i.sidebar-bar {
+                font-size: 22px;
+            }
+
+            .mobile-menu ul li a svg {
+                width: 20px;
+                height: 20px;
+            }
+
+            .mobile-menu ul li a span {
+                margin-top: 0px;
+                font-size: 12px;
+            }
+
+            .name-usr {
+                padding: 5px 12px;
+            }
+        }
+    </style>
+    <header class="header-style-2" id="home">
+        <div class="main-header navbar-searchbar">
+            <div class="container-fluid-lg">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="main-menu">
+                            <div class="menu-left">
+                                <div class="brand-logo">
+                                    <a href="index.html">
+                                        <img src="assets/images/logo.svg" class="h-logo img-fluid blur-up lazyload"
+                                            alt="Dakar Dress">
+                                    </a>
+                                </div>
+
+                            </div>
+                            <nav>
+                                <div class="main-navbar">
+                                    <div id="mainnav">
+                                        <div class="toggle-nav">
+                                            <i class="fa fa-bars sidebar-bar"></i>
+                                        </div>
+                                        <ul class="nav-menu">
+                                            <li class="back-btn d-xl-none">
+                                                <div class="close-btn">
+                                                    Menu
+                                                    <span class="mobile-back"><i class="fa fa-angle-left"></i>
+                                                    </span>
+                                                </div>
+                                            </li>
+                                            <li><a href="index.html" class="nav-link menu-title">Accueil</a></li>
+                                            <li><a href="boutique.html" class="nav-link menu-title">Boutique</a></li>
+                                            <li><a href="list.html" class="nav-link menu-title">Panier</a></li>
+                                            <li><a href="a-propos.html" class="nav-link menu-title">À propos</a></li>
+                                            <li><a href="contact.html" class="nav-link menu-title">Contact</a>
+                                            </li>
+                                            <li><a href="suivi.html" class="nav-link menu-title">Suivi</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </nav>
+                            <div class="menu-right">
+                                <ul>
+                                    <li>
+                                        <div class="search-box theme-bg-color">
+                                            <i data-feather="search"></i>
+                                        </div>
+                                    </li>
+                                    <li class="onhover-dropdown wislist-dropdown">
+                                        <div class="cart-media">
+                                            <a href="favoris.html">
+                                                <i data-feather="heart"></i>
+                                                <span id="wishlist-count" class="label label-theme rounded-pill">
+                                                    0
+                                                </span>
+                                            </a>
+                                        </div>
+                                    </li>
+                                    <li class="onhover-dropdown wislist-dropdown">
+                                        <div class="cart-media">
+                                            <a href="list.html">
+                                                <i data-feather="shopping-cart"></i>
+                                                <span id="cart-count" class="label label-theme rounded-pill">
+                                                    0
+                                                </span>
+                                            </a>
+                                        </div>
+                                    </li>
+                                    <li class="onhover-dropdown">
+                                        <div class="cart-media name-usr">
+                                            <i data-feather="user"></i>
+                                        </div>
+                                        <div class="onhover-div profile-dropdown">
+                                            <ul>
+                                                <li>
+                                                    <a href="suivi.html" class="d-block">Connexion</a>
+                                                </li>
+                                                <li>
+                                                    <a href="suivi.html" class="d-block">Créer un compte</a>
+                                                </li>
+
+                                            </ul>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="search-full">
+                                <form method="GET" class="search-full" action="search">
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i data-feather="search" class="font-light"></i>
+                                        </span>
+                                        <input type="text" name="q" class="form-control search-type"
+                                            placeholder="Rechercher…">
+                                        <span class="input-group-text close-search">
+                                            <i data-feather="x" class="font-light"></i>
+                                        </span>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu d-sm-none">
+        <ul>
+            <li>
+                <a href="index.html" class="active">
+                    <i data-feather="home"></i>
+                    <span>Accueil</span>
+                </a>
+            </li>
+            <li>
+                <a href="javascript:void(0)">
+                    <i data-feather="align-justify"></i>
+                    <span>Catégorie</span>
+                </a>
+            </li>
+            <li>
+                <a href="javascript:void(0)">
+                    <i data-feather="shopping-bag"></i>
+                    <span>Panier</span>
+                </a>
+            </li>
+            <li>
+                <a href="javascript:void(0)">
+                    <i data-feather="heart"></i>
+                    <span>Favoris</span>
+                </a>
+            </li>
+            <li>
+                <a href="suivi.html">
+                    <i data-feather="user"></i>
+                    <span>Compte</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+    <section class="breadcrumb-section section-b-space" style="padding-top:20px;padding-bottom:20px;">
+        <ul class="circles">
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+        </ul>
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h3>Panier</h3>
+                    <nav>
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">
+                                <a href="index.html">
+                                    <i class="fas fa-home"></i>
+                                </a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">Panier</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Section Start -->
+    <section class="cart-section section-b-space">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <table class="table cart-table">
+                        <thead>
+                            <tr class="table-head">
+                                <th scope="col">Photo</th>
+                                <th scope="col">Article</th>
+                                <th scope="col">Prix</th>
+                                <th scope="col">Quantité</th>
+                                <th scope="col">Total</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            <tr>
+                                <td>
+                                    <a href="produit.html">
+                                        <img src="assets/images/fashion/product/front/13.jpg" class="blur-up lazyloaded"
+                                            alt="">
+                                    </a>
+                                </td>
+                                <td>
+                                    <a href="produit.html">Robe wax évasée</a>
+                                    <div class="mobile-cart-content row">
+                                        <div class="col">
+                                            <div class="qty-box">
+                                                <div class="input-group">
+                                                    <input type="text" name="quantity" class="form-control input-number"
+                                                        value="1">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            <h2>27 000 FCFA</h2>
+                                        </div>
+                                        <div class="col">
+                                            <h2 class="td-color">
+                                                <a href="javascript:void(0)">
+                                                    <i class="fas fa-times"></i>
+                                                </a>
+                                            </h2>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <h2>27 000 FCFA</h2>
+                                </td>
+                                <td>
+                                    <div class="qty-box">
+                                        <div class="input-group">
+                                            <input type="number" name="quantity"
+                                                data-rowid="ba02b0dddb000b25445168300c65386d"
+                                                class="form-control input-number" value="1">
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <h2 class="td-color">27 000 FCFA</h2>
+                                </td>
+                                <td>
+                                    <a href="javascript:void(0)">
+                                        <i class="fas fa-times"></i>
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <a href="produit.html">
+                                        <img src="assets/images/fashion/product/front/12.jpg" class="blur-up lazyloaded"
+                                            alt="">
+                                    </a>
+                                </td>
+                                <td>
+                                    <a href="produit.html">Jupe plissée</a>
+                                    <div class="mobile-cart-content row">
+                                        <div class="col">
+                                            <div class="qty-box">
+                                                <div class="input-group">
+                                                    <input type="text" name="quantity" class="form-control input-number"
+                                                        value="1">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            <h2>12 000 FCFA</h2>
+                                        </div>
+                                        <div class="col">
+                                            <h2 class="td-color">
+                                                <a href="javascript:void(0)">
+                                                    <i class="fas fa-times"></i>
+                                                </a>
+                                            </h2>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <h2>12 000 FCFA</h2>
+                                </td>
+                                <td>
+                                    <div class="qty-box">
+                                        <div class="input-group">
+                                            <input type="number" name="quantity"
+                                                data-rowid="8eb747b95b9862e9d83031beb9938720"
+                                                class="form-control input-number" value="1">
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <h2 class="td-color">12 000 FCFA</h2>
+                                </td>
+                                <td>
+                                    <a href="javascript:void(0)">
+                                        <i class="fas fa-times"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-12 mt-md-5 mt-4">
+                    <div class="row">
+                        <div class="col-sm-7 col-5 order-1">
+                            <div class="left-side-button text-end d-flex d-block justify-content-end">
+                                <a href="javascript:void(0)"
+                                    class="text-decoration-underline theme-color d-block text-capitalize">Vider le panier</a>
+                            </div>
+                        </div>
+                        <div class="col-sm-5 col-7">
+                            <div class="left-side-button float-start">
+                                <a href="boutique.html" class="btn btn-solid-default btn fw-bold mb-0 ms-0">
+                                    <i class="fas fa-arrow-left"></i> Continuer mes achats</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cart-checkout-section">
+                    <div class="row g-4">
+                        <div class="col-lg-4 col-sm-6">
+                            <div class="promo-section">
+                                <form class="row g-3">
+                                    <div class="col-7">
+                                        <input type="text" class="form-control" id="number" placeholder="Code promo">
+                                    </div>
+                                    <div class="col-5">
+                                        <button class="btn btn-solid-default rounded btn">Appliquer le code</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 col-sm-6 ">
+                            <div class="checkout-button">
+                                <a href="commande.html" class="btn btn-solid-default btn fw-bold">
+                                    Commander <i class="fas fa-arrow-right ms-1"></i></a>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <div class="cart-box">
+                                <div class="cart-box-details">
+                                    <div class="total-details">
+                                        <div class="top-details">
+                                            <h3>Récapitulatif</h3>
+                                            <h6>Sous-total <span>39 000 FCFA</span></h6>
+                                            <h6>Livraison <span>8 000 FCFA</span></h6>
+
+                                            <h6>Total <span>47 000 FCFA</span></h6>
+                                        </div>
+                                        <div class="bottom-details">
+                                            <a href="commande.html">Passer la commande</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-sm-space mt-5">
+        <div class="main-footer">
+            <div class="container">
+                <div class="row gy-4">
+                    <div class="col-xl-3 col-lg-4 col-md-6">
+                        <div class="footer-contact">
+                            <div class="brand-logo">
+                                <a href="index.html" class="footer-logo float-start">
+                                    <img src="assets/images/logo.svg" class="f-logo img-fluid blur-up lazyload"
+                                        alt="Dakar Dress">
+                                </a>
+                            </div>
+                            <ul class="contact-lists" style="clear:both;">
+                                <li>
+                                    <span><b>Téléphone :</b> <span class="font-light"> +221 00 000 00 00</span></span>
+                                </li>
+                                <li>
+                                    <span><b>Adresse :</b><span class="font-light"> Dakar, Sénégal</span></span>
+                                </li>
+                                <li>
+                                    <span><b>E-mail :</b><span class="font-light"> contact@exemple.sn</span></span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="footer-links">
+                            <div class="footer-title">
+                                <h3>À propos</h3>
+                            </div>
+                            <div class="footer-content">
+                                <ul>
+                                    <li>
+                                        <a href="index.html" class="font-dark">Accueil</a>
+                                    </li>
+                                    <li>
+                                        <a href="boutique.html" class="font-dark">Boutique</a>
+                                    </li>
+                                    <li>
+                                        <a href="a-propos.html" class="font-dark">À propos</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" class="font-dark">Suivi</a>
+                                    </li>
+                                    <li>
+                                        <a href="contact.html" class="font-dark">Contact</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+                        <div class="footer-links">
+                            <div class="footer-title">
+                                <h3>Catégories</h3>
+                            </div>
+                            <div class="footer-content">
+                                <ul>
+                                    <li>
+                                        <a href="boutique.html" class="font-dark">Chaussures</a>
+                                    </li>
+                                    <li>
+                                        <a href="boutique.html" class="font-dark">Jeans</a>
+                                    </li>
+                                    <li>
+                                        <a href="boutique.html" class="font-dark">Vestes</a>
+                                    </li>
+                                    <li>
+                                        <a href="boutique.html" class="font-dark">Robes</a>
+                                    </li>
+                                    <li>
+                                        <a href="boutique.html" class="font-dark">Accessoires</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+                        <div class="footer-links">
+                            <div class="footer-title">
+                                <h3>Aide</h3>
+                            </div>
+                            <div class="footer-content">
+                                <ul>
+                                    <li>
+                                        <a href="#" class="font-dark">Mes commandes</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" class="font-dark">Mon compte</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" class="font-dark">Suivre une commande</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" class="font-dark">Mes favoris</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" class="font-dark">Questions fréquentes</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-4 col-sm-6 d-none d-sm-block">
+                        <div class="footer-newsletter">
+                            <h3>Restons en contact</h3>
+                            <div class="form-newsletter">
+                                <div class="input-group mb-4">
+                                    <input type="text" class="form-control color-4" placeholder="Votre numéro WhatsApp">
+                                    <span class="input-group-text" id="basic-addon4"><i
+                                            class="fas fa-arrow-right"></i></span>
+                                </div>
+                                <p class="font-dark mb-0">Écrivez-nous sur WhatsApp pour les nouveautés et les offres.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="sub-footer">
+            <div class="container">
+                <div class="row gy-3">
+                    <div class="col-md-6">
+                        <ul>
+                            <li class="font-dark">Nous acceptons :</li><li><span class="badge bg-dark p-2">Wave</span></li><li><span class="badge bg-dark p-2">Orange Money</span></li><li><span class="badge bg-dark p-2">Espèces à la livraison</span></li></ul>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-0 font-dark">© 2026, Dakar Dress.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="modal fade cart-modal" id="addtocart" tabindex="-1" role="dialog" aria-label="Panier"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content ">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="modal-contain">
+                        <div>
+                            <div class="modal-messages">
+                                <i class="fas fa-check"></i> Article ajouté au panier.
+                            </div>
+                            <div class="modal-product">
+                                <div class="modal-contain-img">
+                                    <img src="assets/images/fashion/product/front/30.jpg" class="img-fluid blur-up lazyload"
+                                        alt="">
+                                </div>
+                                <div class="modal-contain-details">
+                                    <h4>Veste en jean homme</h4>
+                                    <p class="font-light my-2">Bleu, quantité : 1</p>
+                                    <div class="product-total">
+                                        <h5>TOTAL : <span>2 500 FCFA,140.00</span></h5>
+                                    </div>
+                                    <div class="shop-cart-button mt-3">
+                                        <a href="boutique.html"
+                                            class="btn default-light-theme conti-button default-theme default-theme-2 rounded">CONTINUER MES ACHATS</a>
+                                        <a href="panier.html"
+                                            class="btn default-light-theme conti-button default-theme default-theme-2 rounded">VOIR LE PANIER</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ratio_asos mt-4">
+                        <div class="container">
+                            <div class="row m-0">
+                                <div class="col-sm-12 p-0">
+                                    <div
+                                        class="product-wrapper product-style-2 slide-4 p-0 light-arrow bottom-space spacing-slider">
+                                        <div>
+                                            <div class="product-box">
+                                                <div class="img-wrapper">
+                                                    <div class="front">
+                                                        <a href="produit.html">
+                                                            <img src="assets/images/fashion/product/front/2.jpg"
+                                                                class="bg-img blur-up lazyload" alt="">
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                                <div class="product-details text-center">
+                                                    <div class="rating-details d-block text-center">
+                                                        <span class="font-light grid-content">Veste imprimée</span>
+                                                    </div>
+                                                    <div class="main-price mt-0 d-block text-center">
+                                                        <h3 class="theme-color">117 000 FCFA</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <div class="product-box">
+                                                <div class="img-wrapper">
+                                                    <div class="front">
+                                                        <a href="produit.html">
+                                                            <img src="assets/images/fashion/product/front/2.jpg"
+                                                                class="bg-img blur-up lazyload" alt="">
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                                <div class="product-details text-center">
+                                                    <div class="rating-details d-block text-center">
+                                                        <span class="font-light grid-content">Veste imprimée</span>
+                                                    </div>
+                                                    <div class="main-price mt-0 d-block text-center">
+                                                        <h3 class="theme-color">117 000 FCFA</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <div class="product-box">
+                                                <div class="img-wrapper">
+                                                    <div class="front">
+                                                        <a href="produit.html">
+                                                            <img src="assets/images/fashion/product/front/4.jpg"
+                                                                class="bg-img blur-up lazyload" alt="">
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                                <div class="product-details text-center">
+                                                    <div class="rating-details d-block text-center">
+                                                        <span class="font-light grid-content">Veste imprimée</span>
+                                                    </div>
+                                                    <div class="main-price mt-0 d-block text-center">
+                                                        <h3 class="theme-color">117 000 FCFA</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <div class="product-box">
+                                                <div class="img-wrapper">
+                                                    <div class="front">
+                                                        <a href="produit.html">
+                                                            <img src="assets/images/fashion/product/front/4.jpg"
+                                                                class="bg-img blur-up lazyload" alt="">
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                                <div class="product-details text-center">
+                                                    <div class="rating-details d-block text-center">
+                                                        <span class="font-light grid-content">Veste imprimée</span>
+                                                    </div>
+                                                    <div class="main-price mt-0 d-block text-center">
+                                                        <h3 class="theme-color">117 000 FCFA</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tap-to-top">
+        <a href="#home">
+            <i class="fas fa-chevron-up"></i>
+        </a>
+    </div>
+    <div class="bg-overlay"></div>
+    <script src="assets/js/jquery-3.5.1.min.js"></script>
+    <script src="assets/js/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/feather/feather.min.js"></script>
+    <script src="assets/js/lazysizes.min.js"></script>
+    <script src="assets/js/slick/slick.js"></script>
+    <script src="assets/js/slick/slick-animation.min.js"></script>
+    <script src="assets/js/slick/custom_slick.js"></script>
+    <script src="assets/js/price-filter.js"></script>
+    <script src="assets/js/ion.rangeSlider.min.js"></script>
+    <script src="assets/js/filter.js"></script>
+    <script src="assets/js/cart_modal_resize.js"></script>
+    <script src="assets/js/bootstrap/bootstrap-notify.min.js"></script>
+    <script src="assets/js/theme-setting.js"></script>
+    <script src="assets/js/script.js"></script>
+    <script>
+        $(function () {
+            $('[data-bs-toggle="tooltip"]').tooltip()
+        });
+    </script>
+</body>
+
+</html>

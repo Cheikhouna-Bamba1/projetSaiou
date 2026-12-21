@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dakar Dress · Connexion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  try {
+    const t = localStorage.getItem("theme");
+    document.documentElement.classList.toggle("dark", t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+  } catch (e) {}
+</script>
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="admin.css">
+<style>
+  .auth { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: var(--muted); }
+  .auth .card { width: 100%; max-width: 400px; }
+  .auth .form { grid-template-columns: 1fr; }
+  .auth .btn-primary { width: 100%; justify-content: center; height: 40px; }
+  .auth h1 { margin: 12px 0 4px; font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+  .otp { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .otp input { height: 48px; text-align: center; font: 600 20px var(--mono); border: 1px solid var(--border); border-radius: var(--radius); background: var(--background); padding: 0; }
+</style>
+</head>
+<body>
+<main class="auth">
+  <section class="card" id="step-password">
+    <div class="card-body" style="padding:28px">
+      <div class="logo">DD</div>
+      <h1>Back-office Dakar Dress</h1>
+      <p class="muted" style="margin:0 0 20px">Espace réservé à l'équipe.</p>
+      <form class="form" onsubmit="event.preventDefault(); document.getElementById('step-password').hidden = true; document.getElementById('step-otp').hidden = false; document.querySelector('.otp input').focus();">
+        <label>E-mail<input type="email" autocomplete="username" placeholder="prenom@exemple.sn" required></label>
+        <label>Mot de passe<input type="password" autocomplete="current-password" required></label>
+        <button class="btn btn-primary" type="submit">Continuer</button>
+        <a class="muted" href="#" style="font-size:13px;text-align:center">Mot de passe oublié ?</a>
+      </form>
+    </div>
+  </section>
+
+  <section class="card" id="step-otp" hidden>
+    <div class="card-body" style="padding:28px">
+      <div class="logo">DD</div>
+      <h1>Double authentification</h1>
+      <p class="muted" style="margin:0 0 20px">Saisissez le code à 6 chiffres de votre application d'authentification.</p>
+      <form class="form" onsubmit="event.preventDefault(); location.href = 'index.html';">
+        <div class="otp" role="group" aria-label="Code à 6 chiffres">
+          <input inputmode="numeric" maxlength="1" aria-label="Chiffre 1" required><input inputmode="numeric" maxlength="1" aria-label="Chiffre 2" required><input inputmode="numeric" maxlength="1" aria-label="Chiffre 3" required><input inputmode="numeric" maxlength="1" aria-label="Chiffre 4" required><input inputmode="numeric" maxlength="1" aria-label="Chiffre 5" required><input inputmode="numeric" maxlength="1" aria-label="Chiffre 6" required>
+        </div>
+        <button class="btn btn-primary" type="submit">Se connecter</button>
+        <a class="muted" href="#" style="font-size:13px;text-align:center">Utiliser un code de secours</a>
+      </form>
+    </div>
+  </section>
+</main>
+<script>
+  // Passe au chiffre suivant à la saisie, revient en arrière avec Retour arrière.
+  document.querySelectorAll(".otp input").forEach((el, i, all) => {
+    el.addEventListener("input", () => { el.value = el.value.replace(/\D/g, ""); if (el.value && all[i + 1]) all[i + 1].focus(); });
+    el.addEventListener("keydown", (e) => { if (e.key === "Backspace" && !el.value && all[i - 1]) all[i - 1].focus(); });
+  });
+</script>
+</body>
+</html>

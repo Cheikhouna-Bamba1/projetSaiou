@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dakar Dress · Back-office</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  try {
+    const t = localStorage.getItem("theme");
+    document.documentElement.classList.toggle("dark", t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+  } catch (e) {}
+</script>
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-shirt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 6.6 16 3a4 4 0 0 1-8 0L3.6 6.6a1 1 0 0 0-.2 1.3l1.6 2.6a1 1 0 0 0 1.3.4L8 10v10a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V10l1.7.9a1 1 0 0 0 1.3-.4l1.6-2.6a1 1 0 0 0-.2-1.3z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4h14v12H1zM15 9h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-return" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M17 6l3 3M14 9l2 2"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+  <symbol id="i-rules" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3z"/><path d="M9 3v15M15 6v15"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+
+<div class="app">
+  <aside id="sidebar" aria-label="Menu principal">
+    <div class="org">
+      <div class="logo">DD</div>
+      <div><strong>Dakar Dress</strong><small>Back-office · Homme et Femme</small></div>
+    </div>
+    <nav id="nav"></nav>
+  </aside>
+
+  <main>
+    <header class="top">
+      <button class="btn btn-icon" id="menu" aria-label="Ouvrir le menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+      <nav class="crumbs" id="crumbs" aria-label="Fil d'Ariane"></nav>
+      <div class="spacer"></div>
+      <label class="search"><svg class="icon"><use href="#i-search"/></svg><input type="search" placeholder="N° de commande, téléphone…" aria-label="Rechercher une commande"></label>
+      <a class="btn btn-sm hide-sm" href="../index.html" title="Voir la boutique"><svg class="icon"><use href="#i-eye"/></svg>Boutique</a>
+      <button class="btn btn-icon" id="theme" aria-label="Changer de thème"><svg class="icon"><use id="theme-icon" href="#i-moon"/></svg></button>
+      <div class="avatar" title="Gérante (exemple)">GE</div>
+    </header>
+    <div class="content" id="view"></div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   Données d'illustration (fictives) — à remplacer par la base
+   ════════════════════════════════════════════════════════════ */
+const FIRST = ["Awa", "Fatou", "Mamadou", "Khady", "Ibrahima", "Cheikh", "Ousmane", "Ndeye", "Aminata", "Moussa", "Aïssatou", "Fallou", "Mariama", "Abdou", "Seynabou", "Pape", "Coumba", "Modou", "Astou", "Babacar"];
+const LAST = ["Ndiaye", "Sow", "Ba", "Diop", "Fall", "Sarr", "Kane", "Faye", "Gueye", "Diallo", "Mbaye", "Cissé", "Thiam", "Sy", "Niang", "Seck"];
+const ZONES = [["Dakar Plateau", 1500], ["Médina", 1500], ["Parcelles Assainies", 2000], ["Pikine", 2500], ["Guédiawaye", 2500], ["Rufisque", 3000]];
+const COURIERS = ["Lamine (moto)", "Ousseynou (moto)", "Daouda (voiture)"];
+const IMG = (n) => `../assets/images/fashion/product/front/${n}.jpg`;
+const PRODUCTS = [
+  { sku: "RW-EVASEE", name: "Robe wax évasée", u: "Femme", cat: "Robes", price: 18500, img: 25, stock: 14, variants: 8, status: "published" },
+  { sku: "VJ-HOMME", name: "Veste en jean homme", u: "Homme", cat: "Vestes", price: 24000, img: 2, stock: 3, variants: 5, status: "published" },
+  { sku: "BB-BRODE", name: "Boubou brodé femme", u: "Femme", cat: "Boubous", price: 32000, img: 28, stock: 9, variants: 6, status: "published" },
+  { sku: "CH-LIN", name: "Chemise lin coupe droite", u: "Homme", cat: "Chemises", price: 15000, img: 10, stock: 0, variants: 5, status: "published" },
+  { sku: "RL-FLEURIE", name: "Robe longue fleurie", u: "Femme", cat: "Robes", price: 21000, img: 27, stock: 22, variants: 8, status: "published" },
+  { sku: "VI-JAUNE", name: "Veste imprimée jaune", u: "Homme", cat: "Vestes", price: 27500, img: 4, stock: 6, variants: 5, status: "published" },
+  { sku: "ML-VERT", name: "Manteau long vert", u: "Femme", cat: "Manteaux", price: 39000, img: 5, stock: 2, variants: 4, status: "published" },
+  { sku: "RM-MOTIFS", name: "Robe midi à motifs", u: "Femme", cat: "Robes", price: 19500, img: 31, stock: 11, variants: 8, status: "published" },
+  { sku: "RP-PORTEF", name: "Robe portefeuille", u: "Femme", cat: "Robes", price: 17000, img: 29, stock: 0, variants: 6, status: "draft" },
+  { sku: "RC-BRETELLES", name: "Robe courte à bretelles", u: "Femme", cat: "Robes", price: 14500, img: 35, stock: 18, variants: 6, status: "published" },
+];
+const STATUS_FLOW = ["new", "confirmed", "shipped", "delivered"];
+const METHODS = ["Wave", "Orange Money", "À la livraison", "Wave", "À la livraison"];
+const orders = Array.from({ length: 18 }, (_, i) => {
+  const name = `${FIRST[(i * 3) % FIRST.length]} ${LAST[(i * 5) % LAST.length]}`;
+  const zone = ZONES[i % ZONES.length];
+  const items = 1 + (i % 3);
+  const p = PRODUCTS[i % PRODUCTS.length];
+  const subtotal = p.price * items;
+  const discount = i % 6 === 2 ? Math.round(subtotal * 0.1) : 0;
+  const status = i === 7 ? "cancelled" : STATUS_FLOW[i % 4];
+  const method = METHODS[i % METHODS.length];
+  const pay = status === "cancelled" ? "cancelled" : method === "À la livraison" ? (status === "delivered" ? "paid" : "pending") : i === 5 ? "failed" : "paid";
+  return {
+    num: `DD-2026-${String(123 - i).padStart(6, "0")}`, name, zone: zone[0], fee: zone[1], items, p,
+    phone: `+221 7${7 - (i % 3)} ${String(100 + i * 37).slice(0, 3)} ${String(10 + i).padStart(2, "0")} ${String(40 + i * 3).slice(-2)}`,
+    subtotal, discount, total: subtotal - discount + zone[1], status, method, pay,
+    date: `${String(21 - Math.floor(i / 4)).padStart(2, "0")}/12 ${String(9 + (i % 9)).padStart(2, "0")}:${String((i * 13) % 60).padStart(2, "0")}`,
+  };
+});
+
+/* ════════════════════════════════════════════════════════════
+   Outils (mêmes briques que le panel ZAIX)
+   ════════════════════════════════════════════════════════════ */
+const F = (n) => new Intl.NumberFormat("fr-FR").format(n) + " FCFA";
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const initials = (n) => n.split(" ").map((p) => p[0]).join("").slice(0, 2);
+const icon = (id) => `<svg class="icon"><use href="#i-${id}"/></svg>`;
+const BADGE = {
+  new: ["b-late", "Nouvelle"], confirmed: ["b-wait", "Confirmée"], shipped: ["b-neutral", "Expédiée"], delivered: ["b-ok", "Livrée"], cancelled: ["b-fail", "Annulée"],
+  paid: ["b-ok", "Payé"], pending: ["b-wait", "En attente"], failed: ["b-fail", "Échec"],
+  published: ["b-ok", "En ligne"], draft: ["b-wait", "Brouillon"], out: ["b-fail", "Rupture"], low: ["b-late", "Stock bas"], instock: ["b-ok", "En stock"],
+  active: ["b-ok", "Actif"], inactive: ["b-wait", "Inactif"], expired: ["b-neutral", "Expiré"], requested: ["b-late", "Demandé"], received: ["b-wait", "Reçu"], refunded: ["b-ok", "Remboursé"], refused: ["b-fail", "Refusé"],
+};
+const badge = (k, label) => `<span class="badge ${BADGE[k][0]}">${label ?? BADGE[k][1]}</span>`;
+const who = (m, sub) => `<div class="who"><div class="avatar">${initials(m.name)}</div><div>${esc(m.name)}<small>${sub ?? ""}</small></div></div>`;
+const prod = (p, sub) => `<div class="who"><img class="thumb" src="${IMG(p.img)}" alt=""><div>${esc(p.name)}<small>${sub ?? p.sku}</small></div></div>`;
+const btn = (label, opts = {}) => `<${opts.href ? `a href="${opts.href}"` : "button"} class="btn ${opts.cls ?? ""}" ${opts.toast ? `data-toast="${esc(opts.toast)}"` : ""}>${opts.icon ? icon(opts.icon) : ""}${label}</${opts.href ? "a" : "button"}>`;
+const card = (title, sub, body, extra = "") => `<section class="card">${title ? `<div class="card-head"><div><h3>${title}</h3>${sub ? `<p>${sub}</p>` : ""}</div>${extra}</div>` : ""}${body}</section>`;
+const stat = (label, value, unit, foot) => `<div class="card stat"><div class="card-body"><div class="eyebrow">${label}</div><div class="value mono">${value}${unit ? ` <small>${unit}</small>` : ""}</div>${foot ? `<div class="foot">${foot}</div>` : ""}</div></div>`;
+const table = (cols, rows, opts = {}) => `
+  ${opts.toolbar ?? ""}
+  <div class="table-wrap"><table><thead><tr>${cols.map((c) => `<th class="${c.num ? "num" : ""}">${c.label}</th>`).join("")}</tr></thead>
+  <tbody>${rows.map((r) => `<tr>${cols.map((c) => `<td class="${c.num ? "num mono" : ""}">${c.cell(r)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+  ${opts.pager === false ? "" : `<div class="pager"><span>${rows.length} résultats</span><span style="display:flex;gap:6px"><button class="btn btn-sm">Précédent</button><button class="btn btn-sm">Suivant</button></span></div>`}`;
+const toolbar = (placeholder, chips = [], selects = []) => `<div class="toolbar">
+  <label class="field-inline">${icon("search")}<input placeholder="${placeholder}" aria-label="${placeholder}"></label>
+  ${chips.map((c, i) => `<button class="chip" aria-pressed="${i === 0}">${c}</button>`).join("")}
+  ${selects.map((s) => `<select aria-label="${s[0]}">${s.map((o) => `<option>${o}</option>`).join("")}</select>`).join("")}</div>`;
+const input = (label, value = "", opts = {}) => `<label class="${opts.full ? "full" : ""}">${label}${opts.hint ? ` <span class="hint">${opts.hint}</span>` : ""}
+  ${opts.options ? `<select>${opts.options.map((o) => `<option ${o === value ? "selected" : ""}>${o}</option>`).join("")}</select>` : opts.area ? `<textarea>${esc(value)}</textarea>` : `<input type="${opts.type ?? "text"}" value="${esc(value)}" ${opts.ph ? `placeholder="${opts.ph}"` : ""}>`}</label>`;
+const toggle = (label, hint, on) => `<div class="toggle full"><div>${label}<div class="muted" style="font-weight:400;font-size:12px">${hint}</div></div><button class="switch" role="switch" aria-checked="${on}" aria-label="${label}"></button></div>`;
+const head = (eyebrow, title, desc, actions = "") => `<div class="page-head"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1>${desc ? `<p>${desc}</p>` : ""}</div><div class="actions">${actions}</div></div>`;
+const stockBadge = (n) => (n === 0 ? badge("out") : n <= 3 ? badge("low", `Stock bas · ${n}`) : badge("instock", `${n} en stock`));
+
+/* ════════════════════════════════════════════════════════════
+   Navigation
+   ════════════════════════════════════════════════════════════ */
+const NAV = [
+  { group: null, items: [{ id: "dashboard", label: "Tableau de bord", icon: "home" }] },
+  { group: "Ventes", items: [
+    { id: "commandes", label: "Commandes", icon: "bag", count: 4 },
+    { id: "paiements", label: "Paiements", icon: "wallet" },
+    { id: "livraisons", label: "Livraisons", icon: "truck" },
+    { id: "retours", label: "Retours", icon: "return", count: 2 },
+  ] },
+  { group: "Catalogue", items: [
+    { id: "produits", label: "Produits", icon: "shirt" },
+    { id: "stock", label: "Stock", icon: "box", count: 5 },
+    { id: "referentiels", label: "Référentiels", icon: "list" },
+    { id: "promos", label: "Codes promo", icon: "tag" },
+  ] },
+  { group: "Clients", items: [{ id: "clients", label: "Clients", icon: "users" }] },
+  { group: "Administration", items: [
+    { id: "comptes", label: "Comptes", icon: "key" },
+    { id: "contenus", label: "Page d'accueil", icon: "file" },
+    { id: "historique", label: "Historique", icon: "history" },
+    { id: "parametres", label: "Paramètres", icon: "rules" },
+  ] },
+];
+const ANNEX = {
+  "commande": { parent: "commandes", label: "Détail de commande" },
+  "produit-edition": { parent: "produits", label: "Fiche produit" },
+  "guides-tailles": { parent: "referentiels", label: "Guides des tailles" },
+  "zones": { parent: "parametres", label: "Zones de livraison" },
+};
+const LABEL = Object.fromEntries(NAV.flatMap((g) => g.items.map((i) => [i.id, i.label])));
+
+const orderCols = [
+  { label: "Commande", cell: (o) => `<a href="#commande"><strong class="mono">${o.num}</strong></a><div class="muted mono" style="font-size:12px">${o.date}</div>` },
+  { label: "Client", cell: (o) => who(o, o.zone) },
+  { label: "Articles", num: true, cell: (o) => o.items },
+  { label: "Paiement", cell: (o) => `${o.method} · ${badge(o.pay)}` },
+  { label: "Statut", cell: (o) => badge(o.status) },
+  { label: "Total", num: true, cell: (o) => F(o.total) },
+];
+
+/* ════════════════════════════════════════════════════════════
+   Pages
+   ════════════════════════════════════════════════════════════ */
+const PAGES = {
+  dashboard: () => `
+    ${head("Lundi 21 décembre 2026", "Bonjour", "", btn("Exporter", { icon: "down", toast: "Export du mois lancé" }) + btn("Nouveau produit", { href: "#produit-edition", cls: "btn-primary", icon: "plus" }))}
+    <div class="alert"><span class="dot"></span><div class="grow"><strong>À traiter :</strong> 4 nouvelles commandes à confirmer par téléphone, 5 articles en stock bas et 2 demandes de retour.</div>
+      ${btn("Commandes", { href: "#commandes", cls: "btn-sm" })}${btn("Stock", { href: "#stock", cls: "btn-sm" })}</div>
+    <div class="grid g4">
+      ${stat("Ventes du mois", "2 845 500", "FCFA", `${badge("paid", "+18 %")} vs novembre`)}
+      ${stat("Commandes", "126", "", "dont 4 à confirmer")}
+      ${stat("Panier moyen", "22 580", "FCFA", "Livraison comprise")}
+      ${stat("Taux de livraison", "94", "%", `${badge("cancelled", "7 annulées")} ce mois`)}
+    </div>
+    <div class="grid g21">
+      ${card("Ventes mensuelles", "Montants encaissés en 2026 (milliers de FCFA)", `<div class="card-body"><svg class="chart" data-chart role="img" aria-label="Ventes mensuelles 2026"></svg></div>`)}
+      ${card("Modes de paiement", "Ce mois-ci", `<div class="card-body"><ul class="list">
+        <li><div class="grow">Wave (PayDunya)<div class="bar-h" style="margin-top:6px"><span style="width:52%;background:var(--wave)"></span></div></div><span class="mono">1 479 600 FCFA</span></li>
+        <li><div class="grow">Orange Money (PayDunya)<div class="bar-h" style="margin-top:6px"><span style="width:21%;background:var(--om)"></span></div></div><span class="mono">597 500 FCFA</span></li>
+        <li><div class="grow">À la livraison<div class="bar-h" style="margin-top:6px"><span style="width:27%;background:var(--muted-foreground)"></span></div></div><span class="mono">768 400 FCFA</span></li>
+      </ul></div>`)}
+    </div>
+    <div class="grid g21">
+      ${card("Dernières commandes", "", table(orderCols.filter((c) => c.label !== "Articles"), orders.slice(0, 5), { pager: false }), btn("Tout voir", { href: "#commandes", cls: "btn-sm" }))}
+      ${card("Meilleures ventes", "30 derniers jours", `<div class="card-body"><ul class="list">${PRODUCTS.slice(0, 5).map((p, i) => `
+        <li><img class="thumb" src="${IMG(p.img)}" alt=""><div class="grow">${esc(p.name)}<small>${[42, 35, 28, 21, 17][i]} vendus</small></div>${stockBadge(p.stock)}</li>`).join("")}</ul></div>`,
+        btn("Catalogue", { href: "#produits", cls: "btn-sm" }))}
+    </div>`,
+
+  commandes: () => `
+    ${head("Ventes", "Commandes", "Chaque nouvelle commande est confirmée par téléphone avant préparation.",
+      btn("Exporter", { icon: "down", toast: "Export des commandes lancé" }))}
+    <div class="grid g4">${stat("Nouvelles", "4", "", badge("new", "à confirmer"))}${stat("En préparation", "9", "", badge("confirmed"))}${stat("En livraison", "6", "", badge("shipped"))}${stat("Livrées ce mois", "102", "", badge("delivered"))}</div>
+    ${card("", "", table(orderCols.concat([{ label: "", cell: () => `<div class="row-actions">${btn("Voir", { href: "#commande", cls: "btn-sm" })}</div>` }]), orders,
+      { toolbar: toolbar("N° de commande, nom, téléphone…", ["Toutes", "Nouvelles", "Confirmées", "Expédiées", "Livrées", "Annulées"], [["Toutes les zones", ...ZONES.map((z) => z[0])], ["Tous les paiements", "Wave", "Orange Money", "À la livraison"]]) }))}`,
+
+  commande: () => {
+    const o = orders[0];
+    const lines = [[PRODUCTS[0], "M · Bleu", 1], [PRODUCTS[4], "L · Rouge", 1]];
+    const sub = lines.reduce((s, [p, , q]) => s + p.price * q, 0);
+    return `
+    ${head("Ventes", `<span class="mono">${o.num}</span>`, `Passée le 21/12/2026 à 10:13 · ${badge("new")} · ${badge("pending", "Paiement à la livraison")}`,
+      btn("Bon de livraison", { icon: "print", toast: "Bon de livraison généré" }) + btn("Annuler", { cls: "btn-danger", icon: "x", toast: "Commande annulée, stock réintégré" }) + btn("Confirmer la commande", { cls: "btn-primary", icon: "check", toast: "Commande confirmée, SMS envoyé au client" }))}
+    <div class="grid g21">
+      ${card("Articles", "", table([
+        { label: "Article", cell: (l) => prod(l[0], l[0].sku + " · " + l[1]) }, { label: "Qté", num: true, cell: (l) => l[2] },
+        { label: "Prix", num: true, cell: (l) => F(l[0].price) }, { label: "Total", num: true, cell: (l) => F(l[0].price * l[2]) },
+      ], lines, { pager: false }) + `<div class="card-body" style="border-top:1px solid var(--border)"><dl class="kv">
+        <dt>Sous-total</dt><dd class="mono">${F(sub)}</dd><dt>Remise (BIENVENUE10)</dt><dd class="mono">− ${F(3950)}</dd>
+        <dt>Livraison · ${o.zone}</dt><dd class="mono">${F(o.fee)}</dd><dt><strong>Total</strong></dt><dd class="mono"><strong>${F(sub - 3950 + o.fee)}</strong></dd></dl></div>`)}
+      ${card("Client et livraison", "", `<div class="card-body"><dl class="kv">
+        <dt>Client</dt><dd>${esc(o.name)}</dd><dt>Téléphone</dt><dd class="mono">${o.phone}</dd><dt>Zone</dt><dd>${o.zone}</dd>
+        <dt>Adresse</dt><dd>Quartier exemple, près de la pharmacie</dd><dt>Livreur</dt><dd><select aria-label="Livreur"><option>Non affecté</option>${COURIERS.map((c) => `<option>${c}</option>`).join("")}</select></dd>
+        <dt>Suivi client</dt><dd><a class="mono" href="../suivi.html">Lien de suivi</a></dd></dl></div>`)}
+    </div>
+    <div class="grid g2">
+      ${card("Suivi", "Chaque changement de statut est tracé et notifié au client.", `<div class="card-body"><ul class="timeline">
+        <li><div>Commande reçue<small>21/12 10:13 · site</small></div></li>
+        <li class="todo"><div>Confirmée par téléphone<small>en attente</small></div></li>
+        <li class="todo"><div>Remise au livreur<small>—</small></div></li>
+        <li class="todo"><div>Livrée et encaissée<small>—</small></div></li></ul></div>`)}
+      ${card("Note interne", "Visible uniquement par l'équipe", `<div class="card-body"><div class="form"><label class="full">Note<textarea>Client injoignable à 10 h 30, rappeler cet après-midi.</textarea></label></div></div>
+        <div class="form-foot">${btn("Enregistrer la note", { cls: "btn-primary", toast: "Note enregistrée" })}</div>`)}
+    </div>`;
+  },
+
+  paiements: () => `
+    ${head("Ventes", "Paiements", "Paiements en ligne via PayDunya (Wave, Orange Money) et encaissements à la livraison.", btn("Exporter", { icon: "down", toast: "Export des paiements lancé" }))}
+    <div class="grid g4">${stat("Encaissé aujourd'hui", "186 500", "FCFA", "9 paiements")}${stat("Ce mois", "2 845 500", "FCFA", "126 paiements")}${stat("À encaisser", "142 000", "FCFA", badge("pending", "6 livraisons"))}${stat("Échecs", "2", "", "Paiement refusé ou abandonné")}</div>
+    ${card("", "", table([
+      { label: "Commande", cell: (o) => `<a href="#commande" class="mono">${o.num}</a>` }, { label: "Client", cell: (o) => who(o, o.phone) },
+      { label: "Moyen", cell: (o) => o.method }, { label: "Référence", cell: (o) => `<span class="mono muted">${o.method === "À la livraison" ? "—" : "PD-" + o.num.slice(-6)}</span>` },
+      { label: "Date", cell: (o) => `<span class="mono">${o.date}</span>` }, { label: "Statut", cell: (o) => badge(o.pay) }, { label: "Montant", num: true, cell: (o) => F(o.total) },
+    ], orders, { toolbar: toolbar("Commande, référence…", ["Tous", "Wave", "Orange Money", "À la livraison", "Échecs"], [["Décembre 2026", "Novembre 2026"]]) }))}`,
+
+  livraisons: () => `
+    ${head("Ventes", "Livraisons", "Tournées du jour par livreur. Le livreur encaisse les paiements à la livraison.", btn("Zones et tarifs", { href: "#zones", icon: "map" }) + btn("Nouvelle tournée", { cls: "btn-primary", icon: "plus", toast: "Tournée créée" }))}
+    <div class="grid g3">${COURIERS.map((c, i) => card(c, ["Plateau · Médina", "Parcelles · Pikine", "Guédiawaye · Rufisque"][i], `<div class="card-body"><dl class="kv"><dt>Colis du jour</dt><dd class="mono">${[5, 7, 3][i]}</dd><dt>Livrés</dt><dd class="mono">${[3, 4, 1][i]}</dd><dt>Espèces à remettre</dt><dd>${badge("pending", F([37000, 58500, 46500][i]))}</dd></dl></div>`)).join("")}</div>
+    ${card("Colis en cours", "", table([
+      { label: "Commande", cell: (o) => `<a href="#commande" class="mono">${o.num}</a>` }, { label: "Client", cell: (o) => who(o, o.phone) }, { label: "Zone", cell: (o) => o.zone },
+      { label: "Livreur", cell: (o, i) => COURIERS[o.items % 3] }, { label: "À encaisser", num: true, cell: (o) => (o.method === "À la livraison" ? F(o.total) : "—") },
+      { label: "", cell: () => `<div class="row-actions">${btn("Échec", { cls: "btn-sm btn-danger", toast: "Échec de livraison noté, client à rappeler" })}${btn("Livrée", { cls: "btn-sm btn-primary", icon: "check", toast: "Commande livrée" })}</div>` },
+    ], orders.filter((o) => o.status === "shipped" || o.status === "confirmed"), { pager: false }))}`,
+
+  retours: () => `
+    ${head("Ventes", "Retours", "Demandes de retour ou d'échange sous 7 jours. L'article revient en stock à réception.")}
+    ${card("", "", table([
+      { label: "Commande", cell: (r) => `<a href="#commande" class="mono">${r.o.num}</a>` }, { label: "Article", cell: (r) => prod(r.p, r.v) }, { label: "Client", cell: (r) => who(r.o, r.o.phone) },
+      { label: "Motif", cell: (r) => r.m }, { label: "Demande", cell: (r) => r.t }, { label: "Statut", cell: (r) => badge(r.s) },
+      { label: "", cell: (r) => `<div class="row-actions">${r.s === "requested" ? btn("Refuser", { cls: "btn-sm btn-danger", toast: "Retour refusé, client prévenu" }) + btn("Accepter", { cls: "btn-sm btn-primary", icon: "check", toast: "Retour accepté, livreur programmé" }) : ""}</div>` },
+    ], [
+      { o: orders[9], p: PRODUCTS[1], v: "L · Bleu", m: "Taille trop petite", t: "Échange contre XL", s: "requested" },
+      { o: orders[11], p: PRODUCTS[7], v: "M · Vert", m: "Couleur différente de la photo", t: "Remboursement", s: "requested" },
+      { o: orders[13], p: PRODUCTS[4], v: "S · Rouge", m: "Taille trop grande", t: "Échange contre XS", s: "received" },
+      { o: orders[15], p: PRODUCTS[2], v: "M · Blanc", m: "Défaut de couture", t: "Remboursement", s: "refunded" },
+    ], { pager: false }))}`,
+
+  produits: () => `
+    ${head("Catalogue", "Produits", `${PRODUCTS.length} produits, ${PRODUCTS.reduce((s, p) => s + p.variants, 0)} variantes (taille × couleur).`,
+      btn("Importer", { icon: "up", toast: "Import CSV" }) + btn("Nouveau produit", { href: "#produit-edition", cls: "btn-primary", icon: "plus" }))}
+    ${card("", "", table([
+      { label: "Produit", cell: (p) => `<a href="#produit-edition">${prod(p)}</a>` }, { label: "Univers", cell: (p) => p.u }, { label: "Catégorie", cell: (p) => p.cat },
+      { label: "Variantes", num: true, cell: (p) => p.variants }, { label: "Stock", cell: (p) => stockBadge(p.stock) }, { label: "Statut", cell: (p) => badge(p.status) },
+      { label: "Prix", num: true, cell: (p) => F(p.price) },
+      { label: "", cell: () => `<div class="row-actions">${btn("Modifier", { href: "#produit-edition", cls: "btn-sm" })}</div>` },
+    ], PRODUCTS, { toolbar: toolbar("Nom, référence…", ["Tous", "Homme", "Femme", "Brouillons", "Rupture"], [["Toutes les catégories", "Robes", "Boubous", "Chemises", "Vestes", "Manteaux"]]) }))}`,
+
+  "produit-edition": () => {
+    const p = PRODUCTS[0];
+    return `
+    ${head("Catalogue", esc(p.name), `Référence <span class="mono">${p.sku}</span> · ${badge(p.status)}`, btn("Voir sur la boutique", { href: "../produit.html", icon: "eye" }) + btn("Dupliquer", { toast: "Produit dupliqué en brouillon" }))}
+    <div class="grid g21">
+      <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+      ${card("Informations", "", `<div class="card-body"><div class="form">
+        ${input("Nom", p.name)}${input("Référence", p.sku)}
+        ${input("Univers", "Femme", { options: ["Homme", "Femme"] })}${input("Catégorie", "Robes", { options: ["Robes", "Boubous", "Ensembles", "Jupes"] })}
+        ${input("Prix", "18500", { type: "number", hint: "FCFA, entier" })}${input("Prix barré", "24000", { type: "number", hint: "facultatif" })}
+        ${input("Description", "Robe évasée en wax, coupe ajustée à la taille. Confectionnée à Dakar.", { area: true, full: true })}
+        ${input("Guide des tailles", "Vêtements femme (S à XXL)", { options: ["Vêtements femme (S à XXL)", "Vêtements homme (S à XXL)", "Taille unique"], full: true })}
+      </div></div>`)}
+      ${card("Variantes et stock", "Une ligne par taille et couleur", table([
+        { label: "Taille", cell: (v) => `<strong>${v[0]}</strong>` }, { label: "Couleur", cell: (v) => `<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:50%;background:${v[2]};border:1px solid var(--border)"></span>${v[1]}</span>` },
+        { label: "SKU", cell: (v) => `<span class="mono muted">${p.sku}-${v[0]}-${v[1].slice(0, 3).toUpperCase()}</span>` },
+        { label: "Stock", num: true, cell: (v) => `<input type="number" value="${v[3]}" aria-label="Stock" style="width:72px;height:30px;border:1px solid var(--border);border-radius:8px;padding:0 8px;background:var(--background);text-align:right">` },
+        { label: "", cell: (v) => stockBadge(v[3]) },
+      ], [["S", "Bleu", "#1d4ed8", 2], ["M", "Bleu", "#1d4ed8", 4], ["L", "Bleu", "#1d4ed8", 3], ["XL", "Bleu", "#1d4ed8", 0], ["M", "Rouge", "#b91c1c", 3], ["L", "Rouge", "#b91c1c", 2]], { pager: false })
+        + `<div class="card-body" style="border-top:1px solid var(--border)">${btn("Ajouter une variante", { cls: "btn-sm", icon: "plus", toast: "Nouvelle variante" })}</div>`)}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+      ${card("Photos", "La première est la photo principale", `<div class="card-body" style="display:flex;flex-direction:column;gap:12px"><div class="gallery">${[25, 26, 27].map((n) => `<img src="${IMG(n)}" alt="Photo ${n}">`).join("")}</div>
+        <div class="drop" style="padding:20px">${icon("up")}<span class="muted">JPG ou WebP, 2 Mo max</span>${btn("Ajouter des photos", { cls: "btn-sm", toast: "Sélection des photos" })}</div></div>`)}
+      ${card("Publication", "", `<div class="card-body"><div class="form" style="grid-template-columns:1fr">
+        ${toggle("En ligne", "Visible sur la boutique", true)}${toggle("Mis en avant", "Affiché dans les nouveautés de l'accueil", true)}</div></div>`)}
+      </div>
+    </div>
+    <div class="actions" style="justify-content:flex-end">${btn("Annuler", { href: "#produits" })}${btn("Enregistrer", { cls: "btn-primary", toast: "Produit enregistré" })}</div>`;
+  },
+
+  stock: () => `
+    ${head("Catalogue", "Stock", "Seuil d'alerte : 3 pièces. Chaque mouvement est tracé (commande, annulation, retour, ajustement, import).", btn("Ajustement", { cls: "btn-primary", icon: "plus", toast: "Nouvel ajustement de stock" }))}
+    <div class="grid g4">${stat("Variantes", "61", "", "")}${stat("En rupture", "2", "", badge("out", "produits"))}${stat("Stock bas", "5", "", badge("low", "≤ 3 pièces"))}${stat("Valeur du stock", "2 196 500", "FCFA", "Au prix de vente")}</div>
+    <div class="grid g21">
+      ${card("À réapprovisionner", "", table([
+        { label: "Produit", cell: (p) => prod(p) }, { label: "Stock", cell: (p) => stockBadge(p.stock) },
+        { label: "", cell: () => `<div class="row-actions">${btn("Réapprovisionner", { cls: "btn-sm", toast: "Ajustement ouvert" })}</div>` },
+      ], PRODUCTS.filter((p) => p.stock <= 3), { pager: false }))}
+      ${card("Mouvements récents", "", `<div class="card-body"><ul class="list">${[
+        ["Commande DD-2026-000123", "Robe wax évasée · M Bleu", -1], ["Annulation DD-2026-000116", "Veste en jean · L Bleu", 1],
+        ["Retour DD-2026-000110", "Robe longue fleurie · S Rouge", 1], ["Ajustement (inventaire)", "Chemise lin · M Blanc", -2], ["Import fournisseur", "Boubou brodé · toutes tailles", 12],
+      ].map(([l, s, d]) => `<li><div class="grow">${l}<small>${s}</small></div><span class="mono" style="color:${d > 0 ? "var(--brand)" : "var(--foreground)"}">${d > 0 ? "+" : "−"}${Math.abs(d)}</span></li>`).join("")}</ul></div>`)}
+    </div>`,
+
+  referentiels: () => `
+    ${head("Catalogue", "Référentiels", "Listes modifiables utilisées par le catalogue : univers, catégories, tailles et couleurs.", btn("Guides des tailles", { href: "#guides-tailles" }))}
+    <div class="grid g2">
+      ${card("Catégories", "Rattachées à un univers et à une grille de tailles", table([
+        { label: "Nom", cell: (r) => `<strong>${r[0]}</strong>` }, { label: "Univers", cell: (r) => r[1] }, { label: "Tailles", cell: (r) => r[2] }, { label: "Produits", num: true, cell: (r) => r[3] },
+      ], [["Robes", "Femme", "S à XXL", 24], ["Boubous", "Femme", "S à XXL", 12], ["Chemises", "Homme", "S à XXL", 15], ["Vestes", "Homme", "S à XXL", 8], ["Chaussures", "Homme", "39 à 45", 6], ["Sacs", "Femme", "Taille unique", 5]], { pager: false }),
+        btn("Ajouter", { cls: "btn-sm", icon: "plus", toast: "Nouvelle catégorie" }))}
+      <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+      ${card("Couleurs", "", `<div class="card-body"><div style="display:flex;flex-wrap:wrap;gap:8px">${[["Noir", "#111"], ["Blanc", "#fff"], ["Bleu", "#1d4ed8"], ["Rouge", "#b91c1c"], ["Vert", "#15803d"], ["Jaune", "#eab308"], ["Beige", "#d6c3a5"], ["Bordeaux", "#7f1d1d"], ["Wax multicolore", "linear-gradient(90deg,#e87316,#15803d,#1d4ed8)"]].map(([n, c]) => `<span class="badge b-wait"><span style="width:12px;height:12px;border-radius:50%;background:${c};border:1px solid var(--border)"></span>${n}</span>`).join("")}</div></div>`,
+        btn("Ajouter", { cls: "btn-sm", icon: "plus", toast: "Nouvelle couleur" }))}
+      ${card("Grilles de tailles", "", `<div class="card-body"><dl class="kv"><dt>Vêtements</dt><dd>S, M, L, XL, XXL</dd><dt>Pointures homme</dt><dd>39 à 45</dd><dt>Pointures femme</dt><dd>36 à 41</dd><dt>Taille unique</dt><dd>TU</dd></dl></div>`)}
+      </div>
+    </div>`,
+
+  "guides-tailles": () => `
+    ${head("Catalogue", "Guides des tailles", "Mesures affichées sur la fiche produit, par grille.")}
+    ${card("Vêtements femme", "Mesures en centimètres", table([
+      { label: "Taille", cell: (r) => `<strong>${r[0]}</strong>` }, { label: "Poitrine", num: true, cell: (r) => r[1] }, { label: "Taille", num: true, cell: (r) => r[2] }, { label: "Hanches", num: true, cell: (r) => r[3] },
+    ], [["S", "84-88", "66-70", "90-94"], ["M", "88-92", "70-74", "94-98"], ["L", "92-98", "74-80", "98-104"], ["XL", "98-104", "80-86", "104-110"], ["XXL", "104-110", "86-92", "110-116"]], { pager: false }), btn("Modifier", { cls: "btn-sm", toast: "Édition du guide" }))}`,
+
+  promos: () => `
+    ${head("Catalogue", "Codes promo", "Remise en pourcentage ou en montant fixe, avec période et nombre d'utilisations.", btn("Nouveau code", { cls: "btn-primary", icon: "plus", toast: "Nouveau code promo" }))}
+    ${card("", "", table([
+      { label: "Code", cell: (r) => `<strong class="mono">${r[0]}</strong>` }, { label: "Remise", cell: (r) => r[1] }, { label: "Période", cell: (r) => r[2] },
+      { label: "Utilisations", num: true, cell: (r) => r[3] }, { label: "Statut", cell: (r) => badge(r[4]) },
+      { label: "", cell: () => `<div class="row-actions">${btn("Modifier", { cls: "btn-sm", toast: "Édition du code" })}</div>` },
+    ], [["BIENVENUE10", "10 %", "Permanent", "48", "active"], ["TABASKI", "5 000 FCFA dès 30 000 FCFA", "01/06 → 20/06", "112 / 150", "expired"], ["NOEL15", "15 %", "15/12 → 31/12", "23 / 200", "active"], ["KORITE", "10 %", "Brouillon", "0", "inactive"]], { pager: false }))}`,
+
+  clients: () => `
+    ${head("Clients", "Clients", "Clients identifiés par leur téléphone. Les données personnelles sont chiffrées en base.", btn("Exporter", { icon: "down", toast: "Export des clients lancé" }))}
+    ${card("", "", table([
+      { label: "Client", cell: (o) => who(o, o.zone) }, { label: "Téléphone", cell: (o) => `<span class="mono">${o.phone}</span>` },
+      { label: "Commandes", num: true, cell: (o) => 1 + (o.items * 2) % 5 }, { label: "Dernière commande", cell: (o) => `<span class="mono">${o.date}</span>` },
+      { label: "Total dépensé", num: true, cell: (o) => F(o.total * (1 + (o.items * 2) % 5)) },
+    ], orders.slice(0, 12), { toolbar: toolbar("Nom, téléphone…", ["Tous", "Fidèles (3+)", "Nouveaux"], [["Toutes les zones", ...ZONES.map((z) => z[0])]]) }))}`,
+
+  comptes: () => `
+    ${head("Administration", "Comptes", "Personnes qui accèdent au back-office. Double authentification obligatoire.", btn("Inviter un compte", { cls: "btn-primary", icon: "plus", toast: "Invitation envoyée" }))}
+    ${card("", "", table([
+      { label: "Nom", cell: (r) => who({ name: r[0] }, r[1]) }, { label: "Rôle", cell: (r) => r[2] }, { label: "Accès", cell: (r) => r[3] },
+      { label: "Dernière connexion", cell: (r) => `<span class="mono">${r[4]}</span>` }, { label: "Statut", cell: (r) => badge(r[5]) },
+      { label: "", cell: () => `<div class="row-actions">${btn("Modifier", { cls: "btn-sm", toast: "Édition du compte" })}</div>` },
+    ], [
+      ["Gérante Exemple", "gerante@exemple.sn", "Administratrice", "Tout le back-office", "Aujourd'hui 09:12", "active"],
+      ["Vendeur Exemple", "vendeur@exemple.sn", "Vente", "Commandes, livraisons, retours", "Hier 18:40", "active"],
+      ["Stock Exemple", "stock@exemple.sn", "Catalogue", "Produits, stock, référentiels", "20/12 11:05", "active"],
+      ["Ancien Exemple", "ancien@exemple.sn", "Vente", "—", "02/10 10:00", "inactive"],
+    ], { pager: false }))}`,
+
+  contenus: () => `
+    ${head("Administration", "Page d'accueil", "Bannière, tuiles et sections mises en avant sur la boutique.", btn("Prévisualiser", { href: "../index.html", icon: "eye" }))}
+    ${card("Bannière principale", "", `<div class="card-body"><div class="form">
+      ${input("Surtitre", "Soldes -35 %")}${input("Titre", "Nouvelles Robes")}${input("Accroche", "Livraison offerte à Dakar")}${input("Prix affiché", "39000", { type: "number", hint: "FCFA" })}
+      ${input("Texte", "Robes, boubous et ensembles confectionnés à Dakar. Paiement Wave, Orange Money ou à la livraison.", { area: true, full: true })}
+    </div></div>`)}
+    ${card("Tuiles", "Trois tuiles sous la bannière", `<div class="card-body"><div class="gallery">${[["Homme", 2], ["Femme", 35], ["Vestes", 4]].map(([t, n]) => `<figure style="margin:0;text-align:center"><img src="${IMG(n)}" alt="${t}"><figcaption class="muted" style="font-size:12px">${t}</figcaption></figure>`).join("")}</div></div>
+      <div class="form-foot">${btn("Enregistrer", { cls: "btn-primary", toast: "Page d'accueil mise à jour" })}</div>`)}`,
+
+  historique: () => `
+    ${head("Administration", "Historique", "Journal d'audit : chaque action sensible est tracée et ne peut pas être modifiée.", btn("Exporter", { icon: "down", toast: "Export du journal lancé" }))}
+    ${card("", "", table([
+      { label: "Date", cell: (r) => `<span class="mono">${r[0]}</span>` }, { label: "Auteur", cell: (r) => r[1] }, { label: "Action", cell: (r) => r[2] },
+      { label: "Objet", cell: (r) => r[3] }, { label: "IP", cell: (r) => `<span class="mono muted">${r[4]}</span>` },
+    ], [
+      ["21/12 09:14", "Gérante Exemple", "Commande confirmée", "DD-2026-000122", "41.82.0.10"],
+      ["21/12 09:12", "Gérante Exemple", "Connexion (2FA)", "Back-office", "41.82.0.10"],
+      ["20/12 18:40", "Vendeur Exemple", "Statut modifié", "DD-2026-000118 · Expédiée → Livrée", "196.207.0.20"],
+      ["20/12 16:02", "Gérante Exemple", "Prix modifié", "Robe wax évasée : 19 500 → 18 500 FCFA", "41.82.0.10"],
+      ["20/12 11:05", "Stock Exemple", "Ajustement de stock", "Chemise lin · M Blanc · −2", "41.82.0.30"],
+      ["19/12 10:00", "Système", "Paiement confirmé", "PayDunya · DD-2026-000110", "—"],
+    ], { toolbar: toolbar("Auteur, action, objet…", ["Tout", "Commandes", "Catalogue", "Comptes", "Connexions"]) }))}`,
+
+  parametres: () => `
+    ${head("Administration", "Paramètres", "Réglages de la boutique.", btn("Zones de livraison", { href: "#zones", icon: "map" }))}
+    ${card("Moyens de paiement", "Paiement en ligne via PayDunya ; l'argent arrive sur le compte marchand de Dakar Dress.", `<div class="card-body"><ul class="list">
+      <li><div class="avatar" style="background:var(--wave);color:var(--wave-foreground)">W</div><div class="grow">Wave (PayDunya)<small>Compte marchand · notifications IPN actives</small></div>${badge("active", "Connecté")}${btn("Gérer", { cls: "btn-sm", toast: "Clés PayDunya" })}</li>
+      <li><div class="avatar" style="background:var(--om);color:#fff">OM</div><div class="grow">Orange Money (PayDunya)<small>Même compte marchand</small></div>${badge("active", "Connecté")}</li>
+      <li><div class="avatar">€</div><div class="grow">Paiement à la livraison<small>Encaissé par le livreur, remis en fin de tournée</small></div>${badge("active")}</li>
+    </ul></div>`)}
+    ${card("Boutique", "", `<div class="card-body"><div class="form">
+      ${input("Numéro WhatsApp", "", { ph: "+221 77 000 00 00", type: "tel" })}${input("Seuil de stock bas", "3", { type: "number", hint: "pièces" })}
+      ${input("Livraison offerte dès", "50000", { type: "number", hint: "FCFA" })}${input("Délai de retour", "7", { type: "number", hint: "jours" })}
+      ${toggle("Confirmation par téléphone", "Une nouvelle commande reste « Nouvelle » jusqu'à l'appel du client", true)}
+    </div></div>
+    <div class="form-foot">${btn("Annuler")}${btn("Enregistrer", { cls: "btn-primary", toast: "Paramètres enregistrés" })}</div>`)}`,
+
+  zones: () => `
+    ${head("Administration", "Zones de livraison", "Tarif et délai par zone. Les tarifs sont à confirmer par la gérance.", btn("Nouvelle zone", { cls: "btn-primary", icon: "plus", toast: "Nouvelle zone" }))}
+    ${card("", "", table([
+      { label: "Zone", cell: (z) => `<strong>${z[0]}</strong>` }, { label: "Délai", cell: (z, i) => (z[1] > 2000 ? "48 h" : "24 h") },
+      { label: "Statut", cell: () => badge("active") }, { label: "Frais", num: true, cell: (z) => F(z[1]) },
+      { label: "", cell: () => `<div class="row-actions">${btn("Modifier", { cls: "btn-sm", toast: "Édition de la zone" })}</div>` },
+    ], ZONES, { pager: false }))}`,
+};
+
+/* ════════════════════════════════════════════════════════════
+   Rendu, routage, interactions
+   ════════════════════════════════════════════════════════════ */
+function renderNav(active) {
+  document.getElementById("nav").innerHTML = NAV.map((g) => `<div class="navgroup">${g.group ? `<div class="eyebrow">${g.group}</div>` : ""}
+    ${g.items.map((i) => `<a href="#${i.id}" ${i.id === active ? 'aria-current="page"' : ""}>${icon(i.icon)}${i.label}${i.count ? `<span class="count">${i.count}</span>` : ""}</a>`).join("")}</div>`).join("")
+    + `<div class="navgroup"><a href="connexion.html">${icon("x")}Se déconnecter</a></div>`;
+}
+
+function drawChart(svg) {
+  const data = [1450, 1620, 1580, 1710, 1890, 2320, 1980, 2050, 2140, 2260, 2410, 2845], months = ["Janv.", "Févr.", "Mars", "Avr.", "Mai", "Juin", "Juil.", "Août", "Sept.", "Oct.", "Nov.", "Déc."];
+  const W = svg.clientWidth || 600, H = 220, pad = { l: 44, r: 12, t: 10, b: 24 }, max = 3000;
+  const x = (i) => pad.l + (i * (W - pad.l - pad.r)) / (data.length - 1), y = (v) => pad.t + (1 - v / max) * (H - pad.t - pad.b);
+  const line = data.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(" ");
+  const step = W < 480 ? 2 : 1;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = `<defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--brand)" stop-opacity=".22"/><stop offset="1" stop-color="var(--brand)" stop-opacity="0"/></linearGradient></defs>
+    <g class="grid">${[0, 750, 1500, 2250, 3000].map((t) => `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(t)}" y2="${y(t)}"/>`).join("")}</g>
+    <g class="axis">${[0, 750, 1500, 2250, 3000].map((t) => `<text x="${pad.l - 8}" y="${y(t) + 4}" text-anchor="end">${t ? t + "k" : "0"}</text>`).join("")}
+    ${months.map((m, i) => (i % step ? "" : `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${m}</text>`)).join("")}</g>
+    <line class="goal" x1="${pad.l}" x2="${W - pad.r}" y1="${y(2500)}" y2="${y(2500)}"/>
+    <path d="${line} L${x(data.length - 1)} ${y(0)} L${pad.l} ${y(0)} Z" fill="url(#fill)"/><path class="line" d="${line}"/>
+    <circle cx="${x(data.length - 1)}" cy="${y(data.at(-1))}" r="4.5" fill="var(--brand)" stroke="var(--card)" stroke-width="2"/>`;
+}
+
+function route() {
+  const id = (location.hash.slice(1) || "dashboard").split("?")[0];
+  const page = PAGES[id] ? id : "dashboard";
+  const annex = ANNEX[page];
+  const top = annex ? annex.parent : page;
+  renderNav(top);
+  document.getElementById("crumbs").innerHTML = annex
+    ? `<a href="#${top}">${LABEL[top]}</a><span>/</span><b>${annex.label}</b>`
+    : `<b>${LABEL[page]}</b>`;
+  document.title = `Dakar Dress · ${annex ? annex.label : LABEL[page]}`;
+  document.getElementById("view").innerHTML = PAGES[page]();
+  document.querySelectorAll("[data-chart]").forEach(drawChart);
+  document.body.classList.remove("nav-open");
+  window.scrollTo(0, 0);
+}
+addEventListener("hashchange", route);
+route();
+
+let toastTimer;
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-toast]");
+  if (t) {
+    const el = document.getElementById("toast");
+    el.textContent = t.dataset.toast;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+  const sw = e.target.closest(".switch");
+  if (sw) sw.setAttribute("aria-checked", sw.getAttribute("aria-checked") !== "true");
+  const chip = e.target.closest(".chip");
+  if (chip) chip.parentElement.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c === chip));
+  if (e.target.closest("#menu")) document.body.classList.toggle("nav-open");
+  else if (document.body.classList.contains("nav-open") && !e.target.closest("aside")) document.body.classList.remove("nav-open");
+});
+new ResizeObserver(() => document.querySelectorAll("[data-chart]").forEach(drawChart)).observe(document.getElementById("view"));
+
+const syncIcon = () => document.getElementById("theme-icon").setAttribute("href", document.documentElement.classList.contains("dark") ? "#i-sun" : "#i-moon");
+syncIcon();
+document.getElementById("theme").addEventListener("click", () => {
+  const dark = document.documentElement.classList.toggle("dark");
+  try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+  syncIcon();
+});
+</script>
+</body>
+</html>
