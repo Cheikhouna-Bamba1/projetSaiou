@@ -23,3 +23,10 @@ Ces pages sont générées par un script à partir du gabarit (hors dépôt) ; `
 | [favoris.html](favoris.html) | favoris |
 | [contact.html](contact.html) | contact |
 | [a-propos.html](a-propos.html) | a-propos |
+| [homme.html](homme.html) | homme |
+| [femme.html](femme.html) | femme |
+| [recherche.html](recherche.html) | recherche |
+| [paiement-attente.html](paiement-attente.html) | paiement-attente |
+| [paiement-echec.html](paiement-echec.html) | paiement-echec |
+| [retour.html](retour.html) | retour |
+| [page.html](page.html) | page |
