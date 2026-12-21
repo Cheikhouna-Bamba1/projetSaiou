@@ -1,0 +1,18 @@
+# gitleaks (S12) : règles par défaut + exemples factices autorisés.
+# CI : historique complet ; pre-commit : fichiers indexés (voir docs/securite-ci.md).
+title = "Dakar Dress"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Exemples sans secret réel et noms de clés de stockage"
+paths = [
+  '''\.env\.example$''',
+  '''\.env\.sonar\.example$''',
+  '''package-lock\.json$''',
+]
+# Noms de clés localStorage versionnés (ex. FAV_KEY = "dd_favorites_v1") : pas des secrets.
+regexes = [
+  '''^dd_[a-z_]+_v[0-9]+$''',
+]
