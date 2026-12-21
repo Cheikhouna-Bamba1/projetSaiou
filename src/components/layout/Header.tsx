@@ -23,10 +23,11 @@ function CountIcon({
   return (
     <Link
       href={href}
-      aria-label={`${label} (${count} article${count > 1 ? "s" : ""})`}
       className="hover:text-brand-strong relative inline-flex size-11 items-center justify-center"
     >
       <Icon name={icon} />
+      {/* Nom en texte masqué (pas d'aria-label) : le badge visible reste cohérent avec le nom. */}
+      <span className="sr-only">{`${label} (${count} article${count > 1 ? "s" : ""})`}</span>
       {count > 0 && (
         <span
           aria-hidden="true"
@@ -55,7 +56,7 @@ export function Header({
         >
           <span
             aria-hidden="true"
-            className="bg-brand grid size-8 place-items-center rounded-full text-xs text-white"
+            className="bg-brand-strong grid size-8 place-items-center rounded-full text-xs text-white"
           >
             DD
           </span>
