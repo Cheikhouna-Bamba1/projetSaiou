@@ -45,3 +45,19 @@ survivre aux tâches suivantes. Ne jamais réécrire une entrée : en ajouter un
   (reading 'config') ».
 - **Décision** : `npm test` passe par `scripts/vitest.mjs`, qui lance Vitest depuis
   `realpathSync.native` (casse canonique). Fixer `root` dans la config ne suffit pas.
+
+## D-6 — Base de données (2026-12-21, #358)
+
+- **Rôles** : `app_rw` pour l'application et les tests, `app_migrator` pour les
+  migrations et `db:reset` (`scripts/db-roles.sql`, exécuté une fois en superuser).
+- **Migrations** appliquées par `src/db/migrate.ts` (et non `drizzle-kit migrate`) pour
+  passer par `src/env.ts`. Colonnes en snake_case (`casing: "snake_case"`).
+- **Numéro de commande** `DD-AAAA-000NNN` calculé par PostgreSQL (séquence
+  `order_number_seq`) ; jeton de suivi = 32 octets aléatoires (`newTrackingToken`).
+- **Suppression restreinte** : PostgreSQL renvoie `23001` (restrict_violation) et non
+  `23503` pour `ON DELETE RESTRICT`.
+- **Tests** : environnement Vitest `node` par défaut (jsdom par fichier pour l'UI),
+  fichiers exécutés en série car ils partagent la base locale.
+- **Audit** : drizzle-kit (outil de dev) remonte 4 failles « moderate » via
+  `@esbuild-kit` ; la CI ne bloque qu'à partir de « high ». À revoir à la prochaine
+  version de drizzle-kit.

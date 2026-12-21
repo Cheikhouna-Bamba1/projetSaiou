@@ -11,8 +11,8 @@ Bamba Diop) exécutent leurs tâches Redmine avec un agent. Lis aussi
 
 - Next.js 16.5 (App Router, `src/`, Turbopack, `output: "standalone"`), React 19.3
 - TypeScript 5.9 strict, Tailwind CSS 4.3, zod 4
-- PostgreSQL 18 (docker compose) ; Drizzle ORM arrive avec #358
-- Vitest 5 + Testing Library + jsdom ; Playwright 1.66 (e2e mobile)
+- PostgreSQL 18 (docker compose), Drizzle ORM 0.45 + drizzle-kit 0.31, pg 8
+- Vitest 5 (environnement node ; jsdom par fichier) + Testing Library ; Playwright 1.66 (e2e mobile)
 - ESLint 10 (eslint-config-next), Prettier 3 (+ plugin Tailwind)
 - Node >= 22 en local, Node LTS en CI
 
@@ -24,7 +24,10 @@ d'écrire du code Next (voir AGENTS.md).
 ```
 src/app/          routes App Router (pages, layouts, route handlers)
 src/env.ts        SEUL accès à process.env (validation zod, échec au démarrage)
-tests/            tests Vitest (architecture, unitaires, ui/) ; tests/e2e/ = Playwright
+src/db/           schema.ts, index.ts (client app, server-only), queries/ et types.ts partagés, seed.ts
+drizzle/          migrations SQL générées (ne pas modifier à la main)
+scripts/          db.ts (db:migrate|seed|reset), db-roles.sql, vitest.mjs
+tests/            tests Vitest (architecture, db/, ui/) ; tests/e2e/ = Playwright
 docs/             décisions (decisions.md) et guide de travail (agent-engineering.md)
 design/maquette/  maquette HTML de référence (#380)
 .claude/          hooks et permissions de l'agent
@@ -41,10 +44,20 @@ design/maquette/  maquette HTML de référence (#380)
 | `npm run test:e2e`                           | Playwright (mobile)                                   |
 | `npm run hooks`                              | active `.githooks/` (une fois après le clone)         |
 | `docker compose --env-file .env.local up -d` | PostgreSQL 18 local sur 127.0.0.1                     |
+| `npm run db:generate`                        | génère une migration après modification du schéma     |
+| `npm run db:migrate`                         | applique les migrations (rôle app_migrator)           |
+| `npm run db:seed`                            | données de départ, rejouable                          |
+| `npm run db:reset`                           | base locale : tout supprimer, migrer, seed            |
 
-Premier démarrage : `npm ci`, `npm run hooks`, copier `.env.example` en `.env.local`
-et le remplir, `docker compose --env-file .env.local up -d`. Si le port 5432 est déjà
-pris, mettre `POSTGRES_PORT=5434` dans `.env.local` et le même port dans `DATABASE_URL`.
+Premier démarrage :
+
+1. `npm ci`, `npm run hooks`, `npx playwright install chromium`.
+2. Copier `.env.example` en `.env.local` et le remplir (rôles app_rw et app_migrator).
+   Si le port 5432 est déjà pris : `POSTGRES_PORT=5434` et ce port dans les deux URL.
+3. `docker compose --env-file .env.local up -d`.
+4. Rôles, une fois par base (mots de passe = ceux de `.env.local`) :
+   `docker compose exec -T postgres psql -U dakar -d dakar_dress -v ON_ERROR_STOP=1 -v migrator_password=... -v rw_password=... -f - < scripts/db-roles.sql`
+5. `npm run db:reset`. Les tests `tests/db` (donc `npm run check`) exigent la base démarrée et migrée.
 
 ## Règles (IDs stables, ne jamais réutiliser un ID retiré)
 
@@ -65,6 +78,15 @@ Règles vérifiées par `tests/architecture.test.ts` (dans `src/`) :
 
 - **ARCH-1** pas de `console.log` ; **ARCH-2** pas de `debugger` ;
   **ARCH-3** pas de `process.env` hors `src/env.ts`.
+
+Base de données :
+
+- **DB-R1** l'application se connecte en `app_rw` (sans DDL), jamais en superuser ;
+  migrations et reset en `app_migrator`.
+- **DB-R2** schéma modifié = `npm run db:generate` + migration commitée ; jamais
+  d'édition d'une migration déjà poussée.
+- **DB-R3** listes métier (univers, catégories, tailles, couleurs, zones) = données
+  modifiables par l'admin, jamais des constantes dans le code.
 
 ## Git (Gitflow)
 
