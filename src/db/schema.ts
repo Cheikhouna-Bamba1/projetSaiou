@@ -260,10 +260,12 @@ export const orders = pgTable(
         sql`'DD-' || extract(year from now())::int || '-' || lpad(nextval('order_number_seq')::text, 6, '0')`,
       ),
     trackingToken: text().notNull().unique().$defaultFn(newTrackingToken),
-    // En clair pour l'instant : chiffrées + phone_hash par #396 (S8).
-    customerName: text().notNull(),
-    phone: text().notNull(),
-    address: text().notNull(),
+    // Données personnelles chiffrées par src/server/security/pii.ts (encryptPii) ;
+    // phone_hash = hashPhone(normalizePhone(...)) pour la recherche par téléphone.
+    customerNameEnc: text().notNull(),
+    phoneEnc: text().notNull(),
+    phoneHash: text().notNull(),
+    addressEnc: text().notNull(),
     zoneId: integer()
       .notNull()
       .references(() => deliveryZones.id, { onDelete: "restrict" }),
@@ -282,7 +284,7 @@ export const orders = pgTable(
     updatedAt: updatedAt(),
   },
   (t) => [
-    index().on(t.phone),
+    index().on(t.phoneHash),
     index().on(t.status),
     check(
       "orders_amounts_non_negative",
