@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+/* Jetons provisoires : remplacés par le design system (#359, tokens de la maquette #380). */
+body {
+  font-family: system-ui, sans-serif;
+  color: #232323;
+  background: #fff;
+}

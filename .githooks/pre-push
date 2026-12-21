@@ -1,0 +1,3 @@
+#!/bin/sh
+# Refuse le push si la validation complète échoue. Installé par `npm run hooks`.
+npm run check

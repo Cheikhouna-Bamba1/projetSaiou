@@ -1,0 +1,39 @@
+# Décisions techniques
+
+Format court : date, décision, raison, conséquence. Une entrée par choix qui doit
+survivre aux tâches suivantes. Ne jamais réécrire une entrée : en ajouter une qui la remplace.
+
+## D-1 — Départ propre depuis `develop` (2026-12-21)
+
+- **Décision** : le socle est créé sur `feature/harness` depuis `develop` avec
+  `create-next-app` (#357), sans reprendre la branche `Bambacode`.
+- **Raison** : décision du PO ; `Bambacode` utilise un stockage en mémoire et des
+  adaptateurs provisoires qui seront remplacés par le schéma Drizzle (#358).
+- **Conséquence** : Bamba rebase son travail sur `develop` une fois le harness fusionné.
+
+## D-2 — Versions de départ (2026-12-21)
+
+- Next.js 16.5.3, React 19.3.1, Tailwind 4.3.3, TypeScript 5.9, ESLint 10,
+  Vitest 5.1, Playwright 1.66, zod 4.6. `@types/node` fixé en 22 (Node 22 en local ;
+  Vitest 5 refuse `@types/node` 20).
+- La configuration Vitest est en `.mts` pour éviter l'avertissement ESM de Vite.
+
+## D-3 — Port PostgreSQL configurable (2026-12-21)
+
+- **Décision** : `docker-compose.yml` publie `127.0.0.1:${POSTGRES_PORT:-5432}`.
+- **Raison** : sur certains postes un PostgreSQL natif occupe déjà 5432.
+- **Conséquence** : `POSTGRES_PORT` et le port de `DATABASE_URL` vont ensemble
+  dans `.env.local`.
+
+## D-4 — Design de référence (2026-12-21)
+
+- **Décision** : le PO fournit un thème e-commerce Bootstrap (accueil, boutique,
+  produit, panier, commande, suivi, compte, contact…) comme référence de mise en page
+  et de style : accent orange `#e87316`, texte `#232323`, fonds `#eff2f7`, police
+  Rubik, angles droits, style plat.
+- **Conséquence** : la maquette (#380) et le design system (#359) reprennent cette
+  structure en Tailwind, sans Bootstrap ni jQuery, avec nos propres textes et images
+  (les photos du thème montrent des marques : non reprises).
+- **À trancher** : l'orange `#e87316` avec du texte blanc a un contraste ~3:1,
+  sous le minimum 4,5:1 (STD-4). Proposition : garder `#e87316` pour les fonds
+  décoratifs et badges larges, et une variante plus foncée pour boutons et textes.
