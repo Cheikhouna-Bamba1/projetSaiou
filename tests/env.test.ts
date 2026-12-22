@@ -11,6 +11,15 @@ describe("parseEnv", () => {
     expect(env.NEXT_PUBLIC_SITE_URL).toBe("http://localhost:3000");
   });
 
+  it("traite une variable vide comme absente (valeur par défaut, ou erreur si requise)", () => {
+    const env = parseEnv({
+      DATABASE_URL: "postgres://u:p@localhost:5432/d",
+      NEXT_PUBLIC_SITE_URL: "",
+    });
+    expect(env.NEXT_PUBLIC_SITE_URL).toBe("http://localhost:3000");
+    expect(() => parseEnv({ DATABASE_URL: "" })).toThrow(/DATABASE_URL/);
+  });
+
   it("refuse une DATABASE_URL absente ou qui n'est pas PostgreSQL", () => {
     expect(() => parseEnv({})).toThrow(/DATABASE_URL/);
     expect(() =>

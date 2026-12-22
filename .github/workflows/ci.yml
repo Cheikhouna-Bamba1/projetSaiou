@@ -23,7 +23,8 @@ jobs:
           --health-cmd "pg_isready -U dakar -d dakar_dress"
           --health-interval 5s --health-retries 10
     env:
-      DATABASE_URL: postgres://dakar:dakar_ci@localhost:5432/dakar_dress
+      DATABASE_URL: postgres://app_rw:app_rw_ci@localhost:5432/dakar_dress
+      MIGRATION_DATABASE_URL: postgres://app_migrator:app_migrator_ci@localhost:5432/dakar_dress
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -32,4 +33,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm audit --audit-level=high
+      - name: Rôles PostgreSQL (app_migrator, app_rw)
+        run: >-
+          psql postgres://dakar:dakar_ci@localhost:5432/dakar_dress -v ON_ERROR_STOP=1
+          -v migrator_password=app_migrator_ci -v rw_password=app_rw_ci -f scripts/db-roles.sql
+      - run: npm run db:reset
       - run: npm run check
