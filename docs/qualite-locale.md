@@ -27,9 +27,9 @@ Au premier lancement (http://127.0.0.1:9000, `admin` / `admin`), changez le mot 
 
 ## Projet, jeton et quality gate (une fois)
 
-1. Créer le projet `dakar-dress` (Projects > Create project > Local project), branche
+1. Créer le projet `Dakar-Dress` (Projects > Create project > Local project), branche
    principale `develop`. Réglage « nouveau code » : _Reference branch_ = `develop`.
-2. Jeton : Mon compte > Sécurité > _Project analysis token_ limité à `dakar-dress`.
+2. Jeton : Mon compte > Sécurité > _Project analysis token_ limité à `Dakar-Dress`.
 3. `cp .env.sonar.example .env.sonar` puis renseigner `SONAR_TOKEN` (fichier non versionné).
 4. Quality gate « Dakar Dress » (Quality Gates > Create), conditions sur le nouveau code :
 
@@ -41,7 +41,7 @@ Au premier lancement (http://127.0.0.1:9000, `admin` / `admin`), changez le mot 
    | Couverture (`new_coverage`)                       | < 70 %    |
    | Duplication (`new_duplicated_lines_density`)      | > 3 %     |
 
-   Puis associer la gate au projet `dakar-dress` (Project Settings > Quality Gate).
+   Puis associer la gate au projet `Dakar-Dress` (Project Settings > Quality Gate).
    Équivalent API avec un jeton administrateur `$ADMIN_TOKEN` :
 
    ```sh
@@ -52,7 +52,7 @@ Au premier lancement (http://127.0.0.1:9000, `admin` / `admin`), changez le mot 
      IFS=: read m o e <<< "$c"
      curl -s $A -X POST "$S/api/qualitygates/create_condition?gateName=Dakar%20Dress&metric=$m&op=$o&error=$e"
    done
-   curl -s $A -X POST "$S/api/qualitygates/select?gateName=Dakar%20Dress&projectKey=dakar-dress"
+   curl -s $A -X POST "$S/api/qualitygates/select?gateName=Dakar%20Dress&projectKey=Dakar-Dress"
    ```
 
 ## Lancer une analyse
