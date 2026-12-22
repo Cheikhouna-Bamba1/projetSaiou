@@ -1,0 +1,40 @@
+# Règles maison Dakar Dress (S12). Tests : .semgrep/tests (voir docs/securite-ci.md).
+# Faux positif : commentaire « nosemgrep: <règle> — <raison> », refusé en revue sans raison.
+rules:
+  - id: dakar-no-dangerously-set-inner-html
+    message: dangerouslySetInnerHTML est interdit (XSS) ; rendez le contenu en JSX échappé.
+    severity: ERROR
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: <$EL dangerouslySetInnerHTML={...} />
+      - pattern: "{..., dangerouslySetInnerHTML: $X, ...}"
+
+  - id: dakar-no-sql-raw
+    message: sql.raw est interdit (injection SQL) ; utilisez le gabarit sql`...` paramétré ou l'API Drizzle.
+    severity: ERROR
+    languages: [typescript, javascript]
+    pattern: sql.raw(...)
+
+  - id: dakar-no-process-env-outside-env
+    message: process.env est lu uniquement dans src/env.ts (STD-2) ; importez les variables depuis @/env.
+    severity: ERROR
+    languages: [typescript, javascript]
+    paths:
+      include: ["**/src/**"]
+      exclude: ["**/src/env.ts"]
+    pattern: process.env
+
+  - id: dakar-admin-action-requires-admin
+    message: Server Action admin sans requireAdmin() ; vérifiez le rôle avant toute opération.
+    severity: ERROR
+    languages: [typescript]
+    paths:
+      include: ["**/src/app/actions/admin/**"]
+    patterns:
+      - pattern-either:
+          - pattern: export async function $F(...) { ... }
+          - pattern: export function $F(...) { ... }
+          - pattern: export const $F = async (...) => { ... };
+      - pattern-not: export async function $F(...) { ... <... requireAdmin(...) ...>; ... }
+      - pattern-not: export function $F(...) { ... <... requireAdmin(...) ...>; ... }
+      - pattern-not: export const $F = async (...) => { ... <... requireAdmin(...) ...>; ... };
