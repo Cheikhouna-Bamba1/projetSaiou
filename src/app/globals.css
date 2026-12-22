@@ -1,8 +1,28 @@
 @import "tailwindcss";
 
-/* Jetons provisoires : remplacés par le design system (#359, tokens de la maquette #380). */
-body {
-  font-family: system-ui, sans-serif;
-  color: #232323;
-  background: #fff;
+/*
+ * Jetons Dakar Dress, repris du thème validé (#380, D-7) : style plat, angles droits.
+ * brand (#e87316) : fonds décoratifs, badges, grands textes.
+ * brand-strong (#ad520c) : boutons et liens, contraste AA avec le blanc (D-4).
+ */
+@theme {
+  --color-ink: #232323;
+  --color-muted: #6b6b6b;
+  --color-line: #e1e4e9;
+  --color-surface: #eff2f7;
+  --color-brand: #e87316;
+  --color-brand-strong: #ad520c;
+  --color-danger: #b91c1c;
+  --color-success: #15803d;
+}
+
+/* Police auto-hébergée par next/font (variable posée par le layout). */
+@theme inline {
+  --font-sans: var(--font-rubik), system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply text-ink bg-white font-sans;
+  }
 }
