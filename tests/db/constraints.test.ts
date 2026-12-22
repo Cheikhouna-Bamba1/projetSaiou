@@ -66,9 +66,11 @@ describe("contraintes du schéma (#358)", () => {
     const [zone] = await db.select().from(deliveryZones).limit(1);
     const code = await codeInRollback((tx) =>
       tx.insert(orders).values({
-        customerName: "Client Test",
-        phone: "770000000",
-        address: "Adresse test",
+        // Colonnes chiffrées (#396) : le contenu n'importe pas ici.
+        customerNameEnc: "chiffre-test",
+        phoneEnc: "chiffre-test",
+        phoneHash: "empreinte-test",
+        addressEnc: "chiffre-test",
         zoneId: zone!.id,
         subtotalFcfa: 5000,
         discountFcfa: 6000,
@@ -85,9 +87,11 @@ describe("contraintes du schéma (#358)", () => {
     await inRollback(async (tx) => {
       const [zone] = await tx.select().from(deliveryZones).limit(1);
       const base = {
-        customerName: "Client Test",
-        phone: "770000000",
-        address: "Adresse test",
+        // Colonnes chiffrées (#396) : le contenu n'importe pas ici.
+        customerNameEnc: "chiffre-test",
+        phoneEnc: "chiffre-test",
+        phoneHash: "empreinte-test",
+        addressEnc: "chiffre-test",
         zoneId: zone!.id,
         subtotalFcfa: 10000,
         deliveryFeeFcfa: zone!.feeFcfa,

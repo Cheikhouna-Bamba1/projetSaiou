@@ -8,6 +8,20 @@
       "when": 1797880100605,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797890749989,
+      "tag": "0001_pii_chiffre",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797890764855,
+      "tag": "0002_pii_retrait_clair",
+      "breakpoints": true
     }
   ]
 }

@@ -73,11 +73,15 @@ Premier démarrage :
   de la tâche ; si un autre fichier est nécessaire, arrête-toi et demande.
 - **STD-7 ESLint** : une règle qui échoue se corrige dans le code, jamais en la
   désactivant ; si impossible, l'expliquer dans `docs/decisions.md`.
+- **STD-8 Données personnelles** : nom, téléphone et adresse des clients passent par
+  `src/server/security/pii.ts` (`encryptPii`/`decryptPii`, recherche par
+  `hashPhone(normalizePhone(...))`) ; jamais en clair en base, dans les logs ou les erreurs.
 
 Règles vérifiées par `tests/architecture.test.ts` (dans `src/`) :
 
 - **ARCH-1** pas de `console.log` ; **ARCH-2** pas de `debugger` ;
-  **ARCH-3** pas de `process.env` hors `src/env.ts`.
+  **ARCH-3** pas de `process.env` hors `src/env.ts` ;
+  **ARCH-4** pas de colonne `phone`, `address` ou `customer_name` en clair dans le schéma.
 
 Base de données :
 
