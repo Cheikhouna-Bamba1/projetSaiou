@@ -1,0 +1,16 @@
+# Jamais de secret ni d'artefact local dans le contexte de build.
+.env*
+!.env.example
+.git
+node_modules
+.next
+coverage
+.scannerwork
+playwright-report
+test-results
+design
+docs
+tests
+*.tsbuildinfo
+Dockerfile
+.dockerignore
