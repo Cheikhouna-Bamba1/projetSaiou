@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Maquette HTML (code du thème recopié, hors application).
+    "design/maquette/**",
   ]),
 ]);
 

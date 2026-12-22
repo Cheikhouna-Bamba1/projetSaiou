@@ -61,3 +61,20 @@ survivre aux tâches suivantes. Ne jamais réécrire une entrée : en ajouter un
 - **Audit** : drizzle-kit (outil de dev) remonte 4 failles « moderate » via
   `@esbuild-kit` ; la CI ne bloque qu'à partir de « high ». À revoir à la prochaine
   version de drizzle-kit.
+
+## D-7 — Maquette identique au thème fourni, back-office sur le modèle ZAIX (2026-12-21, #380)
+
+- **Décision du PO** : la maquette boutique reprend _exactement_ le thème fourni
+  (HTML, CSS et JS d'origine, photos réelles) ; elle remplace la conséquence de D-4
+  « nos propres images ». Adaptations : textes français Dakar Dress, prix FCFA,
+  paiements Wave / Orange Money / à la livraison, logo et favicon Dakar Dress.
+- **Marques** : les photos montrant un logo ou un nom de marque lisible (Vans,
+  ellesse, Calvin Klein, The Hundreds, écussons) et le logo de l'éditeur du thème
+  sont remplacés par des photos sans marque du même thème (règle « Interdits »).
+- **Back-office** : `design/maquette/admin/` suit le panel ZAIX (structure, composants,
+  thème clair/sombre) aux couleurs de Dakar Dress (`#ad520c` pour les textes, contraste
+  AA ; `#e87316` en accent).
+- **À vérifier** : la licence du thème et de ses photos avant toute mise en production
+  (le thème vient d'un projet de démonstration tiers). Le contraste de l'orange (D-4)
+  reste à trancher pour l'application.
+- **Outillage** : `design/maquette/` est exclue de Prettier et ESLint (code tiers recopié).

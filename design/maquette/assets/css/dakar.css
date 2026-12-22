@@ -1,0 +1,23 @@
+/* Ajustements Dakar Dress au gabarit (prix FCFA plus longs). */
+.r-price { gap: 8px; flex-wrap: wrap; align-items: center; }
+.r-price > .theme-color { white-space: nowrap; }
+.r-price .main-price { width: auto; margin-left: auto; }
+.r-price .rating { display: flex; flex-wrap: nowrap; }
+/* STD-4 : pas de défilement horizontal à 360 px (montants FCFA dans le tableau du panier). */
+.breadcrumb-section { overflow: hidden; }
+@media (max-width: 767px) {
+  .cart-table { table-layout: fixed; width: 100%; }
+  .cart-table th, .cart-table td { white-space: normal; word-break: break-word; padding-left: 4px; padding-right: 4px; }
+  .cart-table tbody tr td .mobile-cart-content h2 { font-size: 14px; white-space: normal; word-break: normal; line-height: 1.3; }
+  .cart-table tbody tr td .mobile-cart-content.row { margin-left: 0; margin-right: 0; }
+  .cart-table tbody tr td .mobile-cart-content .col { min-width: 0; padding-left: 2px; padding-right: 2px; }
+  .cart-table tbody tr td .mobile-cart-content .col:nth-child(2) { flex: 2 0 0; }
+}
+/* Bandeau cookies (cookies nécessaires uniquement). */
+.cookie-bar { position: fixed; left: 12px; right: 12px; bottom: 76px; z-index: 1050; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 16px; background: #232323; }
+.cookie-bar p { flex: 1; min-width: 200px; margin: 0; color: #fff; font-size: 14px; }
+.cookie-bar a { color: #fff; text-decoration: underline; }
+.cookie-bar .btn { min-height: 44px; }
+/* Montants FCFA : couper avant l'unité, jamais dans le nombre. */
+.table-order h4, .cart-total { word-break: normal; overflow-wrap: normal; }
+@media (min-width: 1200px) { .cookie-bar { bottom: 16px; left: auto; max-width: 560px; } }
