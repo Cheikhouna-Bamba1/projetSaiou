@@ -76,6 +76,9 @@ Premier démarrage :
 - **STD-8 Données personnelles** : nom, téléphone et adresse des clients passent par
   `src/server/security/pii.ts` (`encryptPii`/`decryptPii`, recherche par
   `hashPhone(normalizePhone(...))`) ; jamais en clair en base, dans les logs ou les erreurs.
+- **STD-9 Audit** : toute action sensible (stock, statut, paiement, remise d'argent, comptes,
+  fiche client consultée, appels MCP) appelle `audit()` (`src/server/security/audit.ts`) dans
+  la même transaction, en dernier avant le commit ; `meta` sans donnée personnelle.
 
 Règles vérifiées par `tests/architecture.test.ts` (dans `src/`) :
 

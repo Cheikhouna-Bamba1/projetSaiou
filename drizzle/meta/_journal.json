@@ -22,6 +22,20 @@
       "when": 1797890764855,
       "tag": "0002_pii_retrait_clair",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797892337554,
+      "tag": "0003_audit_log",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797892373080,
+      "tag": "0004_audit_log_ajout_seul",
+      "breakpoints": true
     }
   ]
 }

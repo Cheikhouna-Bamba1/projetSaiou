@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 import { relations, sql } from "drizzle-orm";
 import {
   type AnyPgColumn,
+  bigint,
   boolean,
   check,
   index,
@@ -440,3 +441,30 @@ export const productVariantsRelations = relations(
     }),
   }),
 );
+
+// ---------- Journal d'audit (#397) ----------
+// Ajout seul : trigger anti UPDATE/DELETE/TRUNCATE et droits retirés à app_rw
+// (migration 0004, qui vérifie aussi le chaînage à l'insertion). Écriture uniquement par audit() (src/server/security/audit.ts).
+
+export const auditActorType = pgEnum("audit_actor_type", [
+  "admin",
+  "system",
+  "agent",
+  "customer",
+]);
+
+export const auditLog = pgTable("audit_log", {
+  id: bigint({ mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+  at: timestamp({ withTimezone: true }).notNull(),
+  action: text().notNull(),
+  actorType: auditActorType().notNull(),
+  actorId: text(),
+  target: text(),
+  // Identifiants ou empreintes seulement : jamais de donnée personnelle en clair.
+  meta: jsonb().$type<Record<string, unknown>>(),
+  ipHash: text(),
+  // hash = sha256(prev_hash + JSON canonique de la ligne) ; 1re ligne : 64 zéros.
+  // Unique : deux lignes ne peuvent pas suivre la même (pas de chaîne dédoublée).
+  prevHash: text().notNull().unique(),
+  hash: text().notNull().unique(),
+});

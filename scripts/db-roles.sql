@@ -31,3 +31,8 @@ ALTER DEFAULT PRIVILEGES FOR ROLE app_migrator
 -- Objets déjà présents (base migrée avant ce script, ou par un autre rôle).
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO app_rw;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO app_rw;
+
+-- Journal d'audit en ajout seul (#397) : la ligne précédente ne doit pas lui rendre
+-- UPDATE/DELETE quand ce script est rejoué sur une base déjà migrée.
+SELECT 'REVOKE UPDATE, DELETE, TRUNCATE ON audit_log FROM app_rw'
+WHERE to_regclass('public.audit_log') IS NOT NULL \gexec
