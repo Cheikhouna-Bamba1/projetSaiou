@@ -11,6 +11,7 @@
     "lint": "eslint --max-warnings=0",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node scripts/vitest.mjs run",
+    "coverage": "node scripts/vitest.mjs run --coverage",
     "test:e2e": "playwright test",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test",
     "hooks": "git config core.hooksPath .githooks",
@@ -20,7 +21,10 @@
     "db:reset": "node --env-file-if-exists=.env.local --import tsx scripts/db.ts reset",
     "pii:rotate": "node --env-file-if-exists=.env.local --import tsx scripts/rotate-pii-key.ts",
     "pii:purge": "node --env-file-if-exists=.env.local --import tsx scripts/purge-pii.ts",
-    "audit:verify": "node --env-file-if-exists=.env.local --import tsx scripts/verify-audit-chain.ts"
+    "audit:verify": "node --env-file-if-exists=.env.local --import tsx scripts/verify-audit-chain.ts",
+    "sonar:ping": "node --env-file-if-exists=.env.sonar -e \"const u=process.env.SONAR_PING_URL;if(!u||!process.env.SONAR_TOKEN){console.error('Copiez .env.sonar.example en .env.sonar et renseignez SONAR_TOKEN (voir docs/qualite-locale.md).');process.exit(1)}fetch(u+'/api/system/status').then(r=>r.json()).then(j=>{if(j.status!=='UP')throw j.status}).catch(()=>{console.error('SonarQube ne répond pas sur '+u+' : lancez docker compose -f docker-compose.sonar.yml up -d (voir docs/qualite-locale.md).');process.exit(1)})\"",
+    "sonar": "npm run sonar:ping && npm run coverage && npm run sonar:lcov && docker compose -f docker-compose.sonar.yml run --rm scanner",
+    "sonar:lcov": "node -e \"const fs=require('fs'),f='coverage/lcov.info';fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/^SF:.*$/gm,l=>l.split(String.fromCharCode(92)).join('/')))\""
   },
   "dependencies": {
     "drizzle-orm": "^0.45.4",
@@ -42,6 +46,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "drizzle-kit": "^0.31.11",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",

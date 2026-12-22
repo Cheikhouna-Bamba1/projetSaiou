@@ -14,5 +14,11 @@ export default defineConfig(({ mode }) => ({
     exclude: ["tests/e2e/**", "node_modules/**"],
     // Les tests tests/db partagent la base locale : pas d'exécution en parallèle.
     fileParallelism: false,
+    // Couverture pour SonarQube (npm run coverage) : lcovonly (pas de rapport HTML à linter).
+    coverage: {
+      provider: "v8",
+      reporter: ["text", "lcovonly"],
+      include: ["src/**/*.{ts,tsx}"],
+    },
   },
 }));

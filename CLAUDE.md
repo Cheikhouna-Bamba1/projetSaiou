@@ -59,6 +59,14 @@ Premier démarrage :
    `docker compose exec -T postgres psql -U dakar -d dakar_dress -v ON_ERROR_STOP=1 -v migrator_password=... -v rw_password=... -f - < scripts/db-roles.sql`
 5. `npm run db:reset`. Les tests `tests/db` (donc `npm run check`) exigent la base démarrée et migrée.
 
+## Qualité (SonarQube local, à la demande)
+
+- `npm run coverage` : couverture Vitest (v8, `coverage/lcov.info`).
+- `npm run sonar` : analyse SonarQube + attente de la quality gate « Dakar Dress »
+  (0 nouveau bug/vulnérabilité, hotspots revus, couverture du nouveau code >= 70 %, duplication <= 3 %).
+- Pas dans le pre-push. À lancer avant chaque PR vers `develop` ; statut de la gate collé dans la PR.
+- Jeton uniquement dans `.env.sonar` (non versionné). Mise en place : [docs/qualite-locale.md](docs/qualite-locale.md).
+
 ## Règles (IDs stables, ne jamais réutiliser un ID retiré)
 
 - **STD-1 Montants** : FCFA entiers partout (`integer` en base, `number` entier en TS),
