@@ -1,0 +1,42 @@
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative, sep } from "node:path";
+import { describe, expect, it } from "vitest";
+
+const SRC = join(__dirname, "..", "src");
+
+function sourceFiles(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) return sourceFiles(path);
+    return /\.(ts|tsx)$/.test(name) ? [path] : [];
+  });
+}
+
+// ARCH-1..3 : règles de CLAUDE.md, section « Interdits ».
+const forbidden: { id: string; pattern: RegExp; allow?: string }[] = [
+  { id: "ARCH-1 console.log", pattern: /\bconsole\.log\s*\(/ },
+  { id: "ARCH-2 debugger", pattern: /\bdebugger\b/ },
+  {
+    id: "ARCH-3 process.env hors src/env.ts",
+    pattern: /\bprocess\.env\b/,
+    allow: "env.ts",
+  },
+];
+
+describe("architecture", () => {
+  const files = sourceFiles(SRC);
+
+  it("trouve des fichiers source", () => {
+    expect(files.length).toBeGreaterThan(0);
+  });
+
+  for (const rule of forbidden) {
+    it(`interdit ${rule.id}`, () => {
+      const offenders = files
+        .filter((f) => relative(SRC, f).split(sep).join("/") !== rule.allow)
+        .filter((f) => rule.pattern.test(readFileSync(f, "utf8")))
+        .map((f) => relative(SRC, f));
+      expect(offenders).toEqual([]);
+    });
+  }
+});
